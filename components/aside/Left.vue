@@ -12,10 +12,10 @@ const links = data.value?.body?.toc?.links ?? [];
       <Icon
         name="ph:list-dashes"
         size="20"
-        class="text-zinc-900 opacity-30 transition-opacity duration-500 group-hover:opacity-100 dark:text-zinc-300"
+        class="text-zinc-900 opacity-60 transition-opacity duration-500 group-hover:opacity-100 dark:text-zinc-300"
       />
 
-      <ul class="opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+      <ul class="opacity-80 transition-opacity duration-500 group-hover:opacity-100">
         <li v-for="link of links" :key="link.id" class="space-y-1.5">
           <NuxtLink
             class="text-zinc-500 underline decoration-zinc-300 underline-offset-2 transition-colors duration-500 hover:text-zinc-900 hover:decoration-zinc-500 dark:decoration-zinc-700 dark:hover:text-zinc-300 dark:hover:decoration-zinc-500"
