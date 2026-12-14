@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "sudoku-fvila",
+  "compatibility_date": "2026-12-14",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "sudoku.fvila.dev/*", "zone_name": "fvila.dev" }],
+  "assets": {
+    "directory": "./dist-production",
+    "not_found_handling": "404-page"
+  }
+}

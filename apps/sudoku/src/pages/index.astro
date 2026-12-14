@@ -1,0 +1,153 @@
+---
+import Icon from '../components/Icon.astro';
+import { digits, related, Session } from '../lib/session';
+import font from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import '../style.css';
+
+const session = new Session();
+const board = session.view().values;
+const title = 'Sudoku Solver';
+const intro = 'Play a Sudoku or watch the solver try a number, backtrack and find its way through the puzzle.';
+const cover = new URL('/cover.png', Astro.site).href;
+const preview = Astro.site?.hostname.endsWith('.workers.dev');
+const tools = [
+  ['undo', 'Undo', 'Undo (Ctrl or Cmd + Z)'],
+  ['redo', 'Redo', 'Redo (Ctrl or Cmd + Shift + Z)'],
+  ['erase', 'Erase', 'Erase (Backspace)'],
+  ['pencil', 'Corner', 'Corner notes (Shift + number)'],
+  ['center', 'Center', 'Center notes (Cmd or Ctrl + number)'],
+] as const;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1c1a" media="(prefers-color-scheme: dark)" />
+    <title>{title}</title>
+    <meta name="description" content={intro} />
+    <meta name="author" content="Francesc Vila" />
+    {preview && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={Astro.site} />
+    <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={intro} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:image" content={cover} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Sudoku Solver with a move highlighted on a partially solved board." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={intro} />
+    <meta name="twitter:image" content={cover} />
+  </head>
+  <body>
+    <div class="workspace">
+      <header>
+        <h1><img src="/mark.svg" width="40" height="40" alt="" />Sudoku<span>Solver</span></h1>
+        <div class="actions">
+          <button id="reset" title="Restart this puzzle" aria-label="Restart this puzzle" disabled><Icon name="reset" /></button>
+          <button id="new"><Icon name="new" />New puzzle</button>
+        </div>
+      </header>
+
+      <main>
+        <div role="grid" aria-label="Sudoku" aria-multiselectable="true" id="board" class="board">
+          {digits.map((row) => (
+            <div role="row">
+              {digits.map((column) => {
+                const i = (row - 1) * 9 + column - 1;
+                const value = board[i];
+                const selected = i === session.selected;
+                return (
+                  <button role="gridcell" data-cell={i}
+                    class:list={['cell', { peer: related(i, session.selected), given: !!value }]}
+                    aria-label={'Row ' + row + ', column ' + column + (value ? ', ' + value + ', given' : ', empty')}
+                    aria-readonly={!!value} aria-selected={selected} tabindex={selected ? 0 : -1}>
+                    <span class="number" aria-hidden="true">{value || ''}</span>
+                    <span class="marks" aria-hidden="true"></span>
+                    <span class="centers" aria-hidden="true"></span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+
+        <div class="console">
+          <div class="tools" role="group" aria-label="Editing">
+            {tools.map(([name, text, title]) => (
+              <button id={name} title={title} disabled={name !== 'pencil' && name !== 'center'}
+                aria-pressed={name === 'pencil' || name === 'center' ? 'false' : undefined}><Icon name={name === 'pencil' ? 'corner' : name} />{text}</button>
+            ))}
+          </div>
+          <div class="keys" role="group" aria-label="Numbers">
+            {digits.map((digit) => (
+              <button data-digit={digit} aria-label={'Enter ' + digit}>
+                {digit}
+                <span class="dots" aria-hidden="true">
+                  {digits.map((box) => (
+                    <i class:list={{filled: board.some((d, i) =>
+                      d === digit && Math.floor(i / 27) * 3 + Math.floor(i % 9 / 3) + 1 === box)}}></i>
+                  ))}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <section class="deck" aria-label="Solver">
+            <div class="display">
+              <span id="steps">Step <span id="step">0</span><span class="total"> / <span id="count">{session.length}</span></span></span>
+              <span id="event">
+                <Icon name="check" /><Icon name="branch" /><Icon name="backtrack" /><Icon name="alert" />
+                <span id="event-label"></span>
+              </span>
+              <button id="speed" aria-label="Playback speed, 1×" title="Change playback speed"><span>1×</span></button>
+            </div>
+            <div class="timeline">
+              <div class="rail" aria-hidden="true"><div id="fill"></div></div>
+              <input id="scrub" type="range" min="0" max={session.length} step="1" value="0" aria-label="Solver step" />
+            </div>
+            <div class="transport">
+              <button id="previous" aria-label="Previous step" title="Previous step" disabled><Icon name="previous" /></button>
+              <button id="play"><Icon name="play" /><Icon name="pause" /><Icon name="new" /><span>Solve</span></button>
+              <button id="next" aria-label="Next step" title="Next step"><Icon name="next" /></button>
+            </div>
+            <div id="announce" class="visually-hidden" role="status" aria-atomic="true"></div>
+          </section>
+        </div>
+      </main>
+      <footer>
+        <a href="https://www.fvila.dev/#about" target="_blank" rel="noopener">About the author<Icon name="arrow" /></a>
+        <button id="help" aria-haspopup="dialog"><Icon name="help" />How to play</button>
+      </footer>
+      <noscript>Turn on JavaScript to play.</noscript>
+    </div>
+    <dialog id="guide" aria-labelledby="help-title">
+      <div class="guide-top">
+        <h2 id="help-title">How to play</h2>
+        <button id="close" aria-label="Close"><Icon name="close" /></button>
+      </div>
+      <p>Use each number from 1 to 9 once in every row, column and 3 × 3 box.</p>
+      <p>Pick a square or drag across several, then choose a number. Use <strong>Corner</strong> or <strong>Center</strong> for notes. Tap the same tool again to write a number.<span class="key-tip"> The dots on each key show which boxes have that number.</span></p>
+      <p><strong>Solve</strong> plays through the puzzle. Drag the slider to go back to any step. <strong>Undo</strong> brings back your own moves.</p>
+      <dl>
+        <div><dt>Move</dt><dd>Arrow keys or WASD</dd></div>
+        <div><dt>Corner notes</dt><dd>Shift + 1 to 9</dd></div>
+        <div><dt>Center notes</dt><dd>Cmd or Ctrl + 1 to 9</dd></div>
+        <div><dt>Erase</dt><dd>Backspace</dd></div>
+        <div><dt>Play or pause</dt><dd>Space</dd></div>
+      </dl>
+      <a href="https://gitlab.com/queco/sudoku" target="_blank" rel="noopener">Original on GitLab<Icon name="arrow" /></a>
+    </dialog>
+    <script>import '../app';</script>
+  </body>
+</html>

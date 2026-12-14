@@ -1,0 +1,16 @@
+{
+  "name": "fvila-sudoku",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:production": "FVILA_LIVE=1 astro build",
+    "check": "astro check && tsc --noEmit && bun test",
+    "deploy:preview": "bun run build && wrangler deploy --config wrangler.jsonc --no-autoconfig",
+    "deploy:production": "bun run build:production && wrangler deploy --config wrangler.production.jsonc --no-autoconfig"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1"
+  }
+}
