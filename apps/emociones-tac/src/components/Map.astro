@@ -1,0 +1,76 @@
+---
+import { emotions } from '../data/emotions';
+import { maximum } from '../scripts/model';
+import { character } from './portraits';
+import { sector } from './chart';
+import Icon from './Icon.astro';
+---
+<section id="results" aria-labelledby="map-title" hidden>
+  <header class="page-title">
+    <p class="sample-badge" id="sample-badge" hidden>Respuestas de ejemplo</p>
+    <h1 id="map-title" tabindex="-1">Tu mapa de emociones</h1>
+    <p id="summary"></p>
+  </header>
+  <div class="overview">
+    <div class="wheel">
+      <svg viewBox="-206 -206 412 412" width="412" height="412" id="radial" aria-hidden="true" focusable="false">
+        {emotions.map((e,i) =>
+          <g data-segment={i}>
+            <g transform={'rotate(' + i * 45 + ')'}>
+              <path d={sector(maximum)} fill={e.color} opacity=".2"/>
+              <path class="fill" fill={e.color}/>
+              <path class="sector-outline" d={sector(maximum)} stroke-width="2.5" fill="none"/>
+            </g>
+            <g class="avatar" transform={'translate(' + Math.sin(i*Math.PI/4)*173 + ' ' + -Math.cos(i*Math.PI/4)*173 + ')'}>
+              <circle r="33" fill="transparent" />
+              <g transform="scale(.255) translate(-120 -120)" set:html={character(e)} />
+            </g>
+          </g>
+        )}
+        <circle cx="0" cy="0" r="25" fill="currentColor"/>
+        <g fill="var(--paper)">
+          <ellipse cx="-7.2" cy="-3" rx="2.5" ry="4.5"/><ellipse cx="7.2" cy="-3" rx="2.5" ry="4.5"/>
+          <path d="M-10 6Q0 17 10 6" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+      <span class="map-label" aria-hidden="true" hidden></span>
+    </div>
+    <div class="breakdown">
+      <h2>Explora cada emoción</h2>
+      <p>Elige un personaje para ver su puntuación o un nombre para leer más.</p>
+      <div class="scores" role="group" aria-label="Puntuaciones sobre 16">
+        {emotions.map((e, i) =>
+          <button type="button" data-emotion={i} aria-pressed="false" aria-controls="reflection">
+            <svg aria-hidden="true" viewBox="0 0 14 14" width="14" height="14"><circle cx="7" cy="7" r="7" fill={e.color}/></svg>
+            <span>{e.name}</span><strong class="score"></strong><span class="score-max"> / 16</span>
+          </button>
+        )}
+      </div>
+      <details>
+        <summary>¿Cómo se calcula?</summary>
+        <p>Cada emoción suma los puntos de 4 preguntas. Cada respuesta vale de 0 a 4 puntos. Cuanto mayor es la suma, más larga es la barra. El máximo es 16. El mapa te ayuda a pensar en cómo te sientes. No es un diagnóstico.</p>
+      </details>
+    </div>
+  </div>
+  <div id="reflection" aria-live="polite" aria-atomic="true">
+    {emotions.map((e, i) =>
+      <section class="reflection" data-reflection={i} hidden>
+        <button type="button" class="encore" aria-label={'Animar a ' + e.name}>
+          <svg aria-hidden="true" viewBox="0 0 240 240" width="94" height="94" set:html={character(e)} />
+          <span class="map-label" aria-hidden="true"></span>
+        </button>
+        <div>
+          <h2>{e.name}</h2>
+          <p>{e.description}</p>
+          <p class="prompt">{e.prompt}</p>
+        </div>
+      </section>
+    )}
+  </div>
+  <div class="map-actions">
+    <button id="edit" class="text-link" type="button"><Icon name="back" />Revisar respuestas</button>
+    <button id="again" class="primary" type="button">Empezar de nuevo<Icon name="reset" /></button>
+    <button id="sample-home" class="text-link" type="button"><Icon name="back" />Inicio</button>
+    <button id="sample-start" class="primary" type="button"><span>Hacer el cuestionario</span><Icon name="forward"/></button>
+  </div>
+</section>

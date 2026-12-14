@@ -1,0 +1,79 @@
+---
+import '../styles/main.css';
+import '../styles/friends.css';
+import Icon from '../components/Icon.astro';
+import Brand from '../components/Brand.astro';
+import Questionnaire from '../components/Questionnaire.astro';
+import Result from '../components/Map.astro';
+import Project from '../components/Project.astro';
+import { gathering } from '../components/portraits';
+import headingFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import textFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+const title = 'Emociones TAC · ¿Cómo te sientes hoy?';
+const description = 'Responde a 32 preguntas y verás tu mapa de emociones. También puedes explorar un ejemplo sin responder. Una actividad de Pedagogía de la UAB.';
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#faf8ef"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <link rel="canonical" href={Astro.site} />
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content={Astro.site}/>
+  <meta property="og:image" content={new URL('/cover.png',Astro.site)}/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Ocho personajes de colores representan las emociones del cuestionario."/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+  <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin/>
+</head>
+<body>
+  <div class="shell">
+    <header class="mast">
+      <Brand/>
+      <button id="about" class="about" type="button" aria-haspopup="dialog">Sobre el proyecto <Icon name="info"/></button>
+    </header>
+    <main id="main">
+      <section class="cover" aria-labelledby="intro-title" id="home">
+        <div class="hero-copy">
+          <h1 id="intro-title" tabindex="-1">¿Cómo te <br/>sientes <span>hoy?<svg viewBox="0 0 200 20" aria-hidden="true" preserveAspectRatio="none"><path d="M5 15Q80 0 194 9" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" fill="none"/></svg></span></h1>
+          <p class="intro">Responde a 32 preguntas y verás tu mapa de emociones.</p>
+          <div class="start">
+            <button type="button" id="begin" class="primary"><span>Empezar</span><Icon name="forward"/></button>
+            <span id="estimate"><Icon name="clock"/>3 minutos</span>
+            <button type="button" class="text-link" id="clear" hidden><Icon name="reset"/>Empezar de nuevo</button>
+          </div>
+          <p class="privacy"><Icon name="lock"/>Tus respuestas no se envían a nadie.</p>
+        </div>
+        <div class="art-wrap">
+          <div class="friend-stage">
+            <svg id="friends" width="630" height="562" viewBox="0 0 630 562" role="group" aria-label="Explora las ocho emociones" set:html={gathering(true)} />
+            <span class="friend-label" aria-hidden="true"></span>
+          </div>
+        </div>
+        <noscript><p>Activa JavaScript para responder al cuestionario. Tus respuestas no se envían a nadie.</p></noscript>
+      </section>
+      <Questionnaire/>
+      <Result/>
+    </main>
+    <footer>
+      <span>Pedagogía <span class="middot">·</span> UAB <span class="middot">·</span> 2023</span>
+      <button type="button" id="sample" class="text-link"><Icon name="eye"/>Ver un ejemplo</button>
+      <button type="button" id="quit" class="text-link" hidden>Volver al inicio <Icon name="arrow"/></button>
+    </footer>
+  </div>
+  <Project/>
+  <script>
+    import '../scripts/app';
+  </script>
+</body>
+</html>

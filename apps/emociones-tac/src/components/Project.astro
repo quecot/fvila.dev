@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog id="project" aria-labelledby="project-title">
+  <div class="dialog-title">
+    <h2 id="project-title" tabindex="-1" autofocus>Sobre el proyecto</h2>
+    <button type="button" class="round" data-dismiss aria-label="Cerrar"><Icon name="close"/></button>
+  </div>
+  <p>Emociones TAC es una actividad para poner en palabras cómo te sientes. Se basa en las ocho emociones de la <a href="https://psicologiaymente.com/psicologia/rueda-emociones-robert-plutchik" rel="noopener noreferrer" target="_blank">rueda de Robert Plutchik</a>. No es una evaluación psicológica.</p>
+  <h3>¿Cómo funciona?</h3>
+  <p>Hay 8 bloques de 4 preguntas. Marca cuánto estás de acuerdo con cada una, desde 0 (muy en desacuerdo) hasta 4 (muy de acuerdo). Al terminar verás tu mapa y podrás explorar cada emoción.</p>
+  <h3>¿Qué pasa con mis respuestas?</h3>
+  <p>Solo se usan para mostrarte el mapa. No se envían a nadie. Si vuelves al inicio, puedes continuar donde lo dejaste. Las respuestas se borran cuando empiezas de nuevo, cierras la página o la recargas.</p>
+  <div class="credit">
+    <h3>Quiénes lo hicimos</h3>
+    <p>Creamos Emociones TAC en 2023, mientras estudiábamos Pedagogía en la Universitat Autònoma de Barcelona, para la asignatura de Tecnologías para el Aprendizaje y el Conocimiento.</p>
+    <p>Martina Bastida, Laia Casanovas, Ari Gotta y Francesc Vila</p>
+    <div><a href="https://github.com/quecot/emociones-tac" rel="noopener noreferrer" target="_blank">Proyecto original <Icon name="arrow"/></a>
+    <img src="/creative-commons.png" width="106" height="37" alt="Licencia del proyecto original: CC BY-NC-ND" loading="lazy" /></div>
+  </div>
+</dialog>
+<dialog id="reset" aria-labelledby="reset-title" aria-describedby="reset-text">
+  <div class="dialog-title"><h2 id="reset-title">¿Empezar de nuevo?</h2></div>
+  <p id="reset-text">Se borrarán las respuestas que ya has marcado.</p>
+  <div class="reset-actions"><button type="button" class="text-link" data-dismiss autofocus>Cancelar</button>
+    <button type="button" class="primary" id="confirm-reset">Borrar y empezar</button>
+  </div>
+</dialog>

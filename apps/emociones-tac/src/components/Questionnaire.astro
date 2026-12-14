@@ -1,0 +1,52 @@
+---
+import { json } from '../data/questionnaire';
+import { emotions } from '../data/emotions';
+import { perBlock, total } from '../scripts/model';
+import Icon from './Icon.astro';
+const {rows,columns} = json.elements[0];
+---
+<section id="questionnaire" aria-labelledby="block-title" hidden>
+  <div class="quiz-top">
+    <div class="counter">
+      <h1 id="block-title" tabindex="-1">Bloque 1 de 8</h1>
+      <span id="progress" role="status" aria-live="polite" aria-atomic="true">0 de {total} respuestas</span>
+    </div>
+    <div class="block-nav" role="group" aria-label="Ir a un bloque">
+      {emotions.map((_, index) =>
+        <button type="button" data-block={index} aria-label={'Bloque ' + (index + 1)} disabled={index !== 0}>
+          <span class="indicator"></span>
+        </button>
+      )}
+    </div>
+    <p class="guide" id="guidance">Piensa en cómo te sientes ahora. Marca una respuesta en cada pregunta.</p>
+  </div>
+  <form id="answers" autocomplete="off" novalidate>
+    {emotions.map((_, index) =>
+      <div data-page={index} hidden={index !== 0}>
+        {rows.slice(index * perBlock, (index + 1) * perBlock).map((item, n) => {
+          const num = index * perBlock + n;
+          return (
+            <fieldset data-question={num}>
+              <legend><span class="number">{String(num+1).padStart(2,'0')}</span><span>{item.text}</span></legend>
+              <div class="choices">
+                {columns.map(({value, text}) => (
+                  <label>
+                    <input type="radio" name={item.value} data-answer={num} value={value} required autocomplete="off"
+                      aria-label={value+' · '+text} />
+                    <span class="choice"><span class="number-value">{value}</span><span class="word-value">{text}</span></span>
+                  </label>
+                ))}
+              </div>
+              <div class="ends" aria-hidden="true"><span>Muy en desacuerdo</span><span>Muy de acuerdo</span></div>
+              <p id={'missing-'+num} class="validation" hidden>Elige una respuesta para seguir.</p>
+            </fieldset>
+          );
+        })}
+      </div>
+    )}
+    <div class="quiz-actions">
+      <button id="previous" type="button" class="text-link"><Icon name="back"/><span>Anterior</span></button>
+      <button type="submit" class="primary" id="continue"><span>Siguiente</span><Icon name="forward"/></button>
+    </div>
+  </form>
+</section>
