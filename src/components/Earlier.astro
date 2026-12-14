@@ -1,0 +1,43 @@
+---
+import { earlier, earlierTitle } from '../data/earlier';
+import type { Language } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+---
+<section id="projects" aria-labelledby="earlier-label">
+  <div class="section-title">
+    <Icon name="archive" /><h2 id="earlier-label">{earlierTitle[lang]}</h2>
+  </div>
+  <ul>
+    {earlier.map(item => (
+      <li>
+        <a href={item.href} target="_blank" rel="noopener">
+          <span class="external">{item.name}<Icon name="upRight" /></span>
+          <span>{lang === 'ja' && item.description.jaPhrases
+            ? item.description.jaPhrases[0].map(phrase => <span>{phrase}</span>)
+            : item.description[lang]}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  section { margin-top: clamp(48px, 5vw, 96px); }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem var(--gap);
+    padding: 0;
+    margin: 1.5rem 0 0;
+    list-style: none;
+  }
+  a { display: grid; gap: 0.55em; border-top: 1px solid var(--line); padding-top: 1em; }
+  .external { font-size: clamp(17px, 1.4vw, 28px); font-weight: 500; letter-spacing: -0.04em; }
+  a:is(:hover, :focus-visible) .external { color: var(--link-hover); }
+  a > span + span { font-size: var(--small); color: var(--muted); max-width: 30ch; text-wrap: pretty; }
+  a > span + span:lang(ja) { letter-spacing: normal; line-height: 1.6; text-wrap: balance; }
+  a > span > span { white-space: nowrap; }
+  @media (max-width: 820px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 370px) { ul { grid-template-columns: 1fr; gap: 1rem; } }
+</style>

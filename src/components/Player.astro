@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { ui, type Language } from '../data/site';
+import '../styles/player.css';
+
+interface Props { lang: Language; src?: string; poster?: string; caption?: string }
+const { lang, src, poster, caption } = Astro.props;
+---
+<div class="player" data-player data-idle role="group" aria-label={caption} aria-labelledby={!src ? 'clip-title' : undefined}>
+  <video muted playsinline controls loop preload="none" src={src} poster={poster}
+    aria-label={caption} aria-describedby={!src ? 'clip-note' : undefined}></video>
+  <script is:inline>
+    // Avoid a flash of native controls before the module loads. Restore them if it fails.
+    {
+      const clip = document.currentScript.previousElementSibling;
+      clip.controls = false;
+      document.addEventListener('DOMContentLoaded', () => {
+        if (!clip.parentElement?.hasAttribute('data-ready')) clip.controls = true;
+      }, { once: true });
+    }
+  </script>
+  <div class="transport" hidden>
+    <button type="button" class="transport-play" aria-label={ui.play[lang]}
+      data-play={ui.play[lang]} data-pause={ui.pause[lang]}>
+      <Icon name="play" /><Icon name="pause" />
+    </button>
+    <span class="elapsed" aria-hidden="true">0:00</span>
+    <div class="timeline">
+      <div class="track"><i></i></div>
+      <input type="range" min="0" max="1" step="0.01" value="0" disabled aria-label={ui.seek[lang]} />
+      <span class="scrub-time" aria-hidden="true"></span>
+    </div>
+    <span class="duration" aria-hidden="true">–:––</span>
+    <button type="button" class="transport-size" aria-label={ui.fullscreen[lang]}
+      data-enter={ui.fullscreen[lang]} data-exit={ui.exitFullscreen[lang]}>
+      <Icon name="expand" /><Icon name="collapse" />
+    </button>
+  </div>
+</div>
+<script>
+  import { mountPlayer } from '../scripts/player';
+  document.querySelectorAll<HTMLElement>('[data-player]').forEach(mountPlayer);
+</script>

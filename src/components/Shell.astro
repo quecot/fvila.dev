@@ -1,0 +1,211 @@
+---
+import { cv, home, languageNames, languages, mail, social, ui, workPath, type Language } from '../data/site';
+import { projects, experiments } from '../data/projects';
+import { portraitAlt, socialText } from '../data/sharing';
+import { productionOrigin } from '../data/publication';
+import Icon from './Icon.astro';
+import '../styles/base.css';
+import '../styles/header.css';
+import '../styles/link-cards.css';
+
+interface Props {
+  lang: Language;
+  title?: string;
+  description?: string;
+  slug?: string;
+}
+const { lang, title = ui.title[lang], description = ui.intro[lang], slug } = Astro.props;
+const start = home(lang);
+const brandLabel = 'Francesc Vila' + (lang === 'ja' ? '、' : ', ') + ui.home[lang].toLowerCase();
+const path = (code: Language) => slug ? workPath(code, slug) : home(code);
+const onHome = Astro.url.pathname === start;
+const featured = projects.some(project => project.slug === slug);
+const portfolio = onHome ? '#work' : featured ? start + '?show=' + slug + '#work' : start + '#work';
+const absolute = (pathname: string) => new URL(pathname, Astro.site ?? Astro.url).href;
+const canonical = absolute(path(lang));
+const item = [...projects, ...experiments].find(project => project.slug === slug);
+const socialDescription = item ? socialText[item.slug]?.[lang] ?? description : description;
+const card = item && !socialText[item.slug] ? undefined : (item?.slug ?? 'francesc-vila');
+const ogImage = absolute(card ? '/og/20261214/' + card + '.jpg' : '/work/' + slug + '.webp');
+const imageAlt = item?.alt[lang] ?? portraitAlt[lang];
+const person = {
+  '@type': 'Person',
+  '@id': absolute('/#francesc'),
+  name: 'Francesc Vila Subias',
+  url: absolute(start),
+  image: absolute('/work/francesc.webp'),
+  sameAs: [cv, ...social.map(([, href]) => href)],
+  worksFor: { '@type': 'Organization', name: 'Vila Subias', url: 'https://vilasubias.studio/' },
+};
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': onHome ? 'ProfilePage' : 'WebPage',
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: lang,
+  mainEntity: item ? {
+    '@type': 'CreativeWork', name: item.name, genre: item.category[lang],
+    url: canonical, image: absolute('/work/' + item.slug + '.webp'), description, contributor: person,
+  } : person,
+  ...(onHome && {
+    mentions: {
+      '@type': 'ItemList',
+      name: ui.collection[lang],
+      itemListElement: projects.map((project, index) => ({
+        '@type': 'ListItem', position: index + 1, name: project.name, url: absolute(workPath(lang, project.slug)),
+      })),
+    },
+  }),
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f8f6" media="(prefers-color-scheme: light)" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Francesc Vila Subias" />
+    {(Astro.site?.origin !== productionOrigin || (!onHome && !item)) && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content={socialDescription} />
+    <meta property="og:image" content={ogImage} />
+    {card && (
+      <>
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={socialDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <link rel="icon" sizes="16x16 32x32 48x48 64x64" href="/favicon.ico?v=2" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preload" as="font" href="/Geist-Medium.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="/Geist-Regular.woff2" type="font/woff2" crossorigin />
+    {(onHome || item) && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+        {languages.map(code => <link rel="alternate" hreflang={code} href={absolute(path(code))} />)}
+        <link rel="alternate" hreflang="x-default" href={absolute(path('en'))} />
+        <link rel="alternate" type="text/markdown" href={canonical + 'index.md'} />
+        <link rel="sitemap" type="application/xml" href={absolute('/sitemap.xml')} />
+        <link rel="describedby" type="text/plain" href={absolute('/llms.txt')} />
+        <meta name="agent:instructions" content="Search the portfolio by keyword in English, Spanish or Japanese. Results are returned as Markdown." />
+        <meta name="agent:endpoint" content={absolute('/.well-known/search') + '?q={query}'} />
+        <meta name="agent:method" content="GET" />
+        <meta name="agent:documentation" content={absolute('/llms.txt#search')} />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
+      </>
+    )}
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <script>
+      import '../scripts/analytics';
+    </script>
+    <a class="skip-link" href="#main">{ui.skip[lang]}</a>
+    <div class="wrap">
+      <header class="masthead">
+        <a class="brand" href={onHome ? '#top' : start} aria-label={brandLabel}>
+          <img class="mark" src="/favicon.svg?v=2" width="40" height="40" alt="" />
+        </a>
+        <div class="location">
+          <span class="flag" aria-hidden="true"></span>
+          <span>{ui.place[lang]}</span>
+          <time data-clock></time>
+        </div>
+        <nav class="navigation" aria-label={ui.nav[lang]}>
+          <a href={portfolio} data-section="work" aria-current={item ? 'location' : undefined}>{ui.work[lang]}</a>
+          <a href={(onHome ? '' : start) + '#about'} data-section="about">{ui.about[lang]}</a>
+          <a href="#contact" data-section="contact">{ui.contact[lang]}</a>
+        </nav>
+        <nav class="languages" aria-label={ui.language[lang]}>
+          {languages.map(code => (
+            <a lang={code} hreflang={code} href={path(code)} aria-current={lang === code ? 'page' : undefined}
+              aria-label={languageNames[code]} title={languageNames[code]}>
+              {code === 'ja' ? languageNames[code] : code.toUpperCase()}
+            </a>
+          ))}
+        </nav>
+        <details class="language-compact">
+          <summary id="lang-switch" aria-controls="lang-list" aria-label={ui.language[lang] + ', ' + languageNames[lang]}>
+            {lang.toUpperCase()}
+            <svg viewBox="0 0 16 16" aria-hidden="true" width="12" height="12">
+              <path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
+          <nav id="lang-list" aria-label={ui.language[lang]}>
+            {languages.map(code => (
+              <a lang={code} hreflang={code} href={path(code)} aria-current={lang === code ? 'page' : undefined}>
+                {languageNames[code]}
+              </a>
+            ))}
+          </nav>
+        </details>
+      </header>
+      <main id="main">
+        <slot />
+      </main>
+      <footer id="contact">
+        <div class="section-title"><Icon name="mail" /><h2>{ui.write[lang]}</h2></div>
+        <div class="address">
+          <a href={'mailto:' + mail}>{mail}</a>
+          <button data-copy={mail} aria-label={ui.emailCopy[lang]} title={ui.emailCopy[lang]}>
+            <Icon name="copy" /><Icon name="check" />
+          </button>
+          <span role="status" data-success={ui.copied[lang]} data-error={ui.emailError[lang]}></span>
+        </div>
+        <div class="bottom">
+          <small>© 2026 Francesc Vila Subias</small>
+          <nav aria-label={ui.social[lang]}>
+            <a class="external" href={cv} target="_blank" rel="noopener" hreflang="en" aria-label={ui.cv[lang]}>CV<Icon name="upRight" /></a>
+            {social.map(([name, href]) => <a class="external" href={href} rel="noopener" target="_blank">{name}<Icon name="upRight" /></a>)}
+          </nav>
+          <a href="#top">{ui.top[lang]}<Icon name="up" /></a>
+        </div>
+      </footer>
+    </div>
+    <script>
+      import '../scripts/navigation';
+      import '../scripts/link-cards';
+
+      const clock = document.querySelector<HTMLTimeElement>('[data-clock]')!;
+      const japan = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      function tick() {
+        clock.textContent = japan.format(new Date());
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      const copyButton = document.querySelector<HTMLButtonElement>('[data-copy]')!;
+      const feedback = document.querySelector<HTMLElement>('.address [role=status]')!;
+      let reset: number;
+      copyButton.addEventListener('click', async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(copyButton.dataset.copy!);
+          copyButton.classList.add('copied');
+          feedback.textContent = feedback.dataset.success!;
+        } catch {
+          feedback.textContent = feedback.dataset.error!;
+        }
+        reset = window.setTimeout(() => {
+          feedback.textContent = '';
+          copyButton.classList.remove('copied');
+        }, 2200);
+      });
+    </script>
+  </body>
+</html>

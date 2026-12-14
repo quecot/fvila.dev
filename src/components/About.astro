@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { biography, lead } from '../data/bio';
+import { cv, ui, type Language } from '../data/site';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+---
+<section class="about" id="about" aria-labelledby="about-label">
+  <div class="about-header">
+    <div class="section-title"><Icon name="smile" /><h2 id="about-label">{ui.about[lang]}</h2></div>
+    <a class="external" href={cv} target="_blank" rel="noopener" hreflang="en">{ui.cv[lang]}<Icon name="upRight" /></a>
+  </div>
+  <div class="biography">
+    <figure class="portrait">
+      <img src="/work/francesc.webp" width="840" height="1168" alt="Francesc Vila Subias" loading="lazy" />
+      <figcaption><span class="flag" aria-hidden="true"></span>{ui.place[lang]}</figcaption>
+    </figure>
+    <div class="story">
+      <p class="statement">{lead[lang].map((phrase, index) =>
+        <>{index && lang !== 'ja' ? ' ' : ''}<span>{phrase}</span></>
+      )}</p>
+      {biography[lang].slice(1).map(paragraph => (
+        <p>{paragraph.map(part =>
+          typeof part !== 'string' ? <a href={part.href}>{part.label}</a> :
+            lang === 'ja' ? <span>{part}</span> : part
+        )}</p>
+      ))}
+    </div>
+  </div>
+</section>

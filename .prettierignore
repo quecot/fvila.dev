@@ -1,4 +1,6 @@
-.nuxt/
-.output/
-node_modules/
-pnpm-lock.yaml
+.astro
+.wrangler
+dist
+dist-production
+bun.lock
+content

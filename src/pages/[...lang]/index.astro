@@ -1,0 +1,26 @@
+---
+import Shell from '../../components/Shell.astro';
+import Work from '../../components/Work.astro';
+import About from '../../components/About.astro';
+import Experiments from '../../components/Experiments.astro';
+import Earlier from '../../components/Earlier.astro';
+import { introJa, languages, ui, type Language } from '../../data/site';
+import '../../styles/home.css';
+
+export function getStaticPaths() {
+  return languages.map(lang => ({ params: { lang: lang === 'en' ? undefined : lang }, props: { lang } }));
+}
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const phrases = lang === 'ja' ? introJa : ui.intro[lang].split(/(full[ -]stack)/);
+---
+<Shell lang={lang}>
+  <div class="intro">
+    <h1>Francesc Vila</h1>
+    <p>{phrases.map((phrase, i) => lang === 'ja' || i % 2 ? <span>{phrase}</span> : phrase)}</p>
+  </div>
+  <Work lang={lang} />
+  <About lang={lang} />
+  <Experiments lang={lang} />
+  <Earlier lang={lang} />
+</Shell>

@@ -1,0 +1,23 @@
+---
+import type { Copy, Language } from '../data/site';
+
+interface Props { lang: Language; value: Copy; paragraph?: number }
+const { lang, value, paragraph = 0 } = Astro.props;
+const text = value[lang].split('\n\n')[paragraph];
+const groups = lang === 'ja' ? value.jaPhrases?.[paragraph] : undefined;
+
+// Keep the underlying copy intact for captions, metadata, search and Markdown.
+const phrases = [
+  /Josep Vila|Vila Subias|Amari Kogyo|Adrià Ruval|Nicolau Alvarez|Salmon Visuals|Viernes Studio|Impulse Orange|IO-046/,
+  /BLAZE Prodstuff|Colors & Co|Sunshine Kart|Sunset Kart|Nano Banana|Google Labs(?: Pillowfort)?|(?:Mount|monte) Fuji/,
+  /\d+(?:[.,]\d+)?(?: s\b| kB|秒|枚|種類|色|回)/,
+];
+if (lang !== 'ja') {
+  phrases.push(/pieza a pieza\.|juegos distintos\.|a través de MCP\.|ChatGPT (?:o|or) Claude/);
+  // Avoid a single stranded word without binding long phrases in narrow columns.
+  const tail = /\S+ \S+$/.exec(text)?.[0];
+  if (tail && tail.length <= 21 && text.split(/\s+/).length >= 6) phrases.push(/\S+ \S+$/);
+}
+const parts = groups ?? text.split(new RegExp('(' + phrases.map(pattern => pattern.source).join('|') + ')'));
+---
+{parts.map((part, index) => groups || index % 2 ? <span class="case-phrase">{part}</span> : part)}

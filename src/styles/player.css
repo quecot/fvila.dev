@@ -1,0 +1,143 @@
+.player {
+  position: relative;
+  isolation: isolate;
+  color: white;
+  background: #10100f;
+  overflow: hidden;
+  font: 500 clamp(12px, .96vw, 16px)/1 Geist, sans-serif;
+  letter-spacing: .005em;
+  font-variant-numeric: tabular-nums;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.player[data-ready] video { cursor: pointer; touch-action: manipulation; }
+.player .transport:not([hidden]) {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 18px);
+  padding: 38px clamp(10px, 1.3vw, 26px) clamp(5px, 1vw, 16px);
+  background: linear-gradient(transparent, rgb(5 5 5 / 68%));
+  text-shadow: 0 1px 3px #0009;
+  transition: opacity 150ms ease;
+  pointer-events: none;
+}
+.player .transport :is(button,input) { pointer-events: auto; }
+.player .transport button:not([hidden]) {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  transition: background 180ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .player .transport button:hover { background: #ffffff20; }
+}
+.player .transport :is(button,input):focus-visible {
+  outline: 2px solid white;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 1px #0006;
+}
+.player .transport .icon { width: 21px; height: 21px; }
+.player .transport-play .icon { fill: currentColor; width: 16px; height: 16px; }
+.player[data-playing] .icon-play,
+.player:not([data-playing]) .icon-pause,
+.player[data-full] .icon-expand,
+.player:not([data-full]) .icon-collapse { display: none; }
+.player[data-idle] .transport:not(:has(:focus-visible)) {
+  opacity: 0;
+  transition-duration: 200ms;
+}
+.player[data-idle] .transport:not(:has(:focus-visible)) :is(button,input) {
+  pointer-events: none;
+}
+.player .timeline {
+  --played: 0%;
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  height: 44px;
+  touch-action: none;
+}
+.player input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+@media (pointer: coarse) {
+  .player:not([data-idle]) .timeline { pointer-events: auto; }
+  .player .transport .timeline input { pointer-events: none; }
+}
+.player .track {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  border-radius: 4px;
+  background: #ffffff54;
+  transform: translateY(-50%);
+  transition: height 140ms;
+}
+.player .track i {
+  display: block;
+  position: relative;
+  border-radius: inherit;
+  background: #fff;
+  width: var(--played);
+  height: 100%;
+}
+.player .track i::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 8px;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px #0002;
+  transform: translate(50%, -50%);
+
+}
+.player .timeline:is(:has(:focus-visible), [data-scrubbing]) .track { height: 4px; }
+.player .timeline:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+.player .scrub-time {
+  display: none;
+  position: absolute;
+  bottom: 95%;
+  transform: translateX(-50%);
+  padding: .46em .64em;
+  background: #10100fe0;
+  border-radius: 6px;
+}
+.player [data-scrubbing] .scrub-time:not(:empty) { display: block; }
+@media (any-hover: hover) {
+  .player .timeline:hover .track { height: 4px; }
+  .player input:is(:hover, :active) + .scrub-time:not(:empty) { display: block; }
+}
+.player[data-full], .player:fullscreen { width: 100%; height: 100%; background: black; border-radius: 0; }
+.player[data-full] video, .player:fullscreen video {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  object-fit: contain;
+  background: black;
+}
+@media (max-width: 640px) {
+  .player .transport:not([hidden]) { padding: 24px 4px 2px; gap: 5px; }
+  .player .transport button:not([hidden]) { width: 38px; }
+  .player .transport .icon { width: 18px; height: 18px; }
+  .player .transport-play .icon { width: 14px; height: 14px; }
+}
+@media (forced-colors: active) {
+  .player input { opacity: 1; }
+  .player .track { display: none; }
+}

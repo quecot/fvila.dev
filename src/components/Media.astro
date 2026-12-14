@@ -1,0 +1,46 @@
+---
+import type { Language } from '../data/site';
+import type { Project } from '../data/projects';
+import { mediaSize } from '../data/media-size';
+import CaseText from './CaseText.astro';
+import Player from './Player.astro';
+interface Props { figure: Project['main']; lang: Language; eager?: boolean }
+const { figure: { src, video, caption, mobile }, lang, eager } = Astro.props;
+const poster = '/work/' + src + '.webp';
+const size = await mediaSize(src);
+const phoneSize = mobile ? await mediaSize(mobile.src) : undefined;
+---
+<figure class:list={['media', { paired: !!mobile, tall: src === 'salmon-page', spread: src === 'nicolau-alvarez-flo' }]}>
+  <div class="media-frame" style={video ? '--clip-ratio:' + size.width + ' / ' + size.height : undefined}>
+    {video ? (
+      <Player lang={lang} poster={poster} caption={caption[lang]} src={'/clips/' + video + '.mp4'} />
+    ) : (
+      <img src={poster} {...size} alt={caption[lang]} loading={eager ? 'eager' : 'lazy'} />
+    )}
+  </div>
+  {mobile && <img class="phone-view" src={'/work/' + mobile.src + '.webp'} {...phoneSize} alt={mobile.alt[lang]} loading="lazy" />}
+  <figcaption><CaseText lang={lang} value={caption} /></figcaption>
+</figure>
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target as HTMLVideoElement;
+      if (entry.intersectionRatio < 0.25) {
+        if (!video.paused) {
+          video.dataset.resume = 'true';
+          video.pause();
+        }
+      } else if (entry.intersectionRatio >= 0.45 && !reduce.matches && video.dataset.resume !== 'false') {
+        video.dataset.resume = 'false';
+        video.play().catch(error => {
+          if (error.name !== 'AbortError' && video.paused) video.dispatchEvent(new Event('playbackblocked'));
+        });
+      }
+    }
+  }, { threshold: [0, 0.25, 0.45] });
+  document.querySelectorAll<HTMLVideoElement>('.media video').forEach(video => {
+    video.addEventListener('play', () => { video.dataset.resume = 'false'; });
+    observer.observe(video);
+  });
+</script>

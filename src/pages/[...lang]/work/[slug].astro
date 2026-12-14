@@ -1,0 +1,71 @@
+---
+import Shell from '../../../components/Shell.astro';
+import Media from '../../../components/Media.astro';
+import CaseText from '../../../components/CaseText.astro';
+import Icon from '../../../components/Icon.astro';
+import { projects, experiments, seriesLabel, youtubeLinks } from '../../../data/projects';
+import { languages, home, ordinal, ui, workPath, type Language } from '../../../data/site';
+import '../../../styles/project.css';
+
+export function getStaticPaths() {
+  return languages.flatMap(lang => [projects, experiments].flatMap(group =>
+    group.map((project, index) => ({
+      params: { lang: lang === 'en' ? undefined : lang, slug: project.slug },
+      props: { lang, index, isExperiment: group === experiments },
+    }))
+  ));
+}
+interface Props { lang: Language; index: number; isExperiment: boolean }
+const { lang, index, isExperiment } = Astro.props;
+const group = isExperiment ? experiments : projects;
+const project = group[index];
+const episodes = youtubeLinks(project);
+const next = group[(index + 1) % group.length];
+const back = home(lang) + (isExperiment ? '#experiments' : '?show=' + project.slug + '#work');
+---
+<Shell lang={lang} title={project.name + ' · Francesc Vila'} description={project.intro[lang]} slug={project.slug}>
+  <article class="case">
+    <nav class="trail" aria-label={ui.work[lang]}>
+      <a href={back}><Icon name="previous" />{isExperiment ? ui.experiments[lang] : ui.back[lang]}</a>
+      <span>{ordinal(index + 1)} / {ordinal(group.length)}</span>
+    </nav>
+    <header class="case-header">
+      <div>
+        <h1>{project.name}</h1>
+        <span>{project.category[lang]} <span class="separator">/</span> {project.year}</span>
+      </div>
+      <div>
+        <p><CaseText lang={lang} value={project.intro} /></p>
+        <div class="actions">
+          {project.actions.map(action => <a href={action.href === 'https://vilasubias.studio/' ? action.href + lang + '/' : action.href} target="_blank" rel="noopener" class="external">{action.label[lang]}<Icon name="upRight" /></a>)}
+          {episodes.length === 1 && (
+            <a href={episodes[0].href} target="_blank" rel="noopener" class="external" hreflang="ja">
+              {episodes[0].label[lang]}<Icon name="upRight" />
+            </a>
+          )}
+          {episodes.length > 1 && (
+            <span class="episodes" role="group" aria-labelledby="series-label">
+              <span id="series-label">{seriesLabel[lang]}</span>
+              {episodes.map(({ href, label }) => (
+                <a href={href} target="_blank" rel="noopener" class="external" hreflang="ja">{label[lang]}<Icon name="upRight" /></a>
+              ))}
+            </span>
+          )}
+        </div>
+      </div>
+    </header>
+    <Media figure={project.main} lang={lang} eager />
+    <div class="case-body" id={project.slug === 'vila-subias' ? 'cms' : undefined}>
+      <div class="case-copy">
+        {project.story[lang].split('\n\n').map((_, paragraph) => <p><CaseText lang={lang} value={project.story} paragraph={paragraph} /></p>)}
+      </div>
+      <aside><h2>{ui.credits[lang]}</h2><p><CaseText lang={lang} value={project.credits} /></p></aside>
+    </div>
+    {project.extra && <Media figure={project.extra} lang={lang} />}
+  </article>
+  <a class="next-project" href={workPath(lang, next.slug)}>
+    <span>{isExperiment ? ui.nextExperiment[lang] : ui.next[lang]}</span>
+    <strong>{next.name} <Icon name="next" /></strong>
+    <div class="tease"><img src={'/work/' + next.slug + '-thumb.webp'} alt="" style={'object-position:' + next.focus} loading="lazy" /></div>
+  </a>
+</Shell>

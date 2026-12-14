@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "fvila-portfolio",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-12",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "www.fvila.dev/*", "zone_name": "fvila.dev" },
+    { "pattern": "fvila.dev/*", "zone_name": "fvila.dev" }
+  ],
+  "assets": {
+    "directory": "./dist-production",
+    "binding": "ASSETS",
+    // Apply the existing apex-to-www redirect to every path, including assets.
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  }
+}

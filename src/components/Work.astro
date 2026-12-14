@@ -1,0 +1,108 @@
+---
+import { projects } from '../data/projects';
+import { mediaSize } from '../data/media-size';
+import { ui, ordinal, workPath, type Language } from '../data/site';
+import Icon from './Icon.astro';
+import CaseText from './CaseText.astro';
+import Player from './Player.astro';
+interface Props { lang: Language; }
+const { lang } = Astro.props;
+const modes = ['gallery', 'grid', 'list'] as const;
+const sizes = await Promise.all(projects.map(({ main }) => mediaSize(main.src)));
+const playLabel = (name: string) => ({
+  es: 'Reproducir vídeo de ' + name,
+  en: 'Play the video for ' + name,
+  ja: name + 'の動画を再生',
+})[lang];
+---
+<section class="work" id="work" aria-labelledby="work-label" data-view="gallery">
+  <div class="work-bar">
+    <div class="section-title">
+      <Icon name="folder" />
+      <h2 id="work-label">{ui.collection[lang]}</h2>
+      <span class="count">{ordinal(projects.length)}</span>
+    </div>
+    <div class="views" role="group" aria-label={ui.layout[lang]}>
+      {modes.map(mode => (
+        <button data-mode={mode} aria-pressed={mode === 'gallery' ? 'true' : 'false'} aria-label={ui[mode][lang]} title={ui[mode][lang]}>
+          <Icon name={mode} /><span>{ui[mode][lang]}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="stage">
+    <ol class="projects">
+      {projects.map(({ name, slug, focus, year, category, alt, main }, index) => (
+        <li class:list={['project', { selected: !index }]} data-key={slug} data-title={name} style={'--focus:' + focus}>
+          <a class="project-link" href={workPath(lang, slug)} draggable="false">
+            <div class="art">
+              <img
+                draggable="false"
+                src={'/work/' + slug + '.webp'}
+                alt={alt[lang]}
+                fetchpriority={index === 0 ? 'high' : 'low'}
+                loading={index < 2 ? 'eager' : 'lazy'}
+                decoding={index === 0 ? 'sync' : 'async'}
+              />
+              {main.video && (
+                <video class="preview" data-preview={'/clips/' + main.video + '-gallery.mp4'}
+                  muted loop playsinline preload="none" aria-hidden="true"></video>
+              )}
+            </div>
+            <span class="number">{ordinal(index + 1)}</span>
+            <h3>{name}<Icon name="next" /></h3>
+            <span class="category">{category[lang]}</span>
+            <span class="year">{year}</span>
+          </a>
+          {main.video && (
+            <div class="clip-tools">
+              <button class="preview-toggle" hidden aria-label={ui.pauseGallery[lang]}
+                data-pause={ui.pauseGallery[lang]} data-resume={ui.resumeGallery[lang]}>
+                <Icon name="pause" /><Icon name="play" />
+              </button>
+              <button class="clip" data-video={'/clips/' + main.video + '.mp4'} data-poster={'/work/' + main.src + '.webp'}
+                data-ratio={sizes[index].width + ' / ' + sizes[index].height}
+                aria-label={playLabel(name)} aria-haspopup="dialog">
+                <Icon name="play" /><Icon name="expand" />{main.duration}
+              </button>
+              <template data-caption><CaseText lang={lang} value={main.caption} /></template>
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+    <div class="controls">
+      <span class="counter" aria-hidden="true"><span data-current>01</span><span class="slash">/</span>{ordinal(projects.length)}</span>
+      <button class="round" data-step="-1" aria-label={ui.previous[lang]}><Icon name="back" /></button>
+      <button class="round" data-step="1" aria-label={ui.next[lang]}><Icon name="forward" /></button>
+    </div>
+  </div>
+  <div class="filmstrip" role="group" aria-label={ui.select[lang]} style={'--items:' + projects.length}>
+    {projects.map(({ slug, name, focus }, index) => (
+      <button class="thumb" aria-pressed={index === 0 ? 'true' : 'false'}
+        aria-label={name} title={name} style={'--focus:' + focus}>
+        <img src={'/work/' + slug + '-thumb.webp'} alt="" width="360" height="202" draggable="false" />
+      </button>
+    ))}
+  </div>
+  <span class="sr-only" aria-live="polite" aria-atomic="true" data-announcer></span>
+  <dialog class="viewer" aria-labelledby="clip-title">
+    <div class="viewer-bar">
+      <h2 id="clip-title" tabindex="-1" autofocus></h2>
+      <form method="dialog"><button aria-label={ui.close[lang]}><Icon name="close" /></button></form>
+    </div>
+    <Player lang={lang} />
+    <div class="viewer-bar"><p id="clip-note"></p><a>{ui.open[lang]} <Icon name="next" /></a></div>
+  </dialog>
+  <noscript>
+    <style is:global>
+      .work .views, .work .controls, .work .filmstrip, .work[data-view] .clip-tools { display: none; }
+      .work[data-view] .projects { display: grid; gap: 1rem; height: auto; }
+      .work[data-view] .project { position: relative; opacity: 1; visibility: visible; pointer-events: auto; height: 48vw; }
+      .work[data-view] .stage { height: auto; background: none; aspect-ratio: auto; }
+    </style>
+  </noscript>
+</section>
+<script>
+  import '../scripts/work';
+</script>
