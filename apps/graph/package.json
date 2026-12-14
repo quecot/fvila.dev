@@ -1,0 +1,11 @@
+{
+  "name": "edgedb-graph",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check && tsc --noEmit && bun test",
+    "deploy": "bun run build && wrangler deploy --config wrangler.jsonc --no-autoconfig"
+  }
+}

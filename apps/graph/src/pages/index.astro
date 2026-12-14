@@ -1,0 +1,131 @@
+---
+import '../style.css';
+import { examples } from '../curves';
+import { compile, limits, path, sample } from '../math';
+const social = {
+  title: 'EdgeDB Graph · Explore similar curves',
+  description: 'Plot a function, trace a point and compare curves with a similar shape. A graphing experiment by Carles Mitjans and Francesc Vila.',
+  image: new URL('/og.png', Astro.site).href,
+  alt: 'EdgeDB Graph plots sin(x) + 0.5sin(3x) beside two similar curves, sin(x) + sin(3x) / 3 and sin(x).',
+};
+const previews = examples.map(label => {
+  const values = sample(compile(label), 6, 400);
+  const range = limits(values);
+  return { label, d: path(values, 200, 74, range), axis: 74 * range.high / (range.high - range.low) };
+});
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>EdgeDB Graph · Explore similar curves</title>
+  <meta name="description" content="Plot a function, trace its values and discover related curves. An interactive graphing experiment by Carles Mitjans and Francesc Vila."/>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={Astro.site?.href} />
+  <meta property="og:title" content={social.title} />
+  <meta property="og:description" content={social.description} />
+  <meta property="og:image" content={social.image} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={social.alt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={social.title} />
+  <meta name="twitter:description" content={social.description} />
+  <meta name="twitter:image" content={social.image} />
+  <meta name="twitter:image:alt" content={social.alt} />
+  <link rel="icon" href="/graph.svg" type="image/svg+xml"/>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  </svg>
+  <header>
+    <h1>
+      <a href="/" id="home" aria-label="EdgeDB Graph home" title="Back to examples">
+        <img width="38" height="38" src="/graph.svg" alt="" draggable="false" />EdgeDB Graph
+      </a>
+    </h1>
+    <nav>
+      <button id="help" aria-label="How it works"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.2c-1.3.7-1.3 1.2-1.3 2.3M12 16.6v.1"/></svg><span>How it works</span></button>
+      <button id="favorites"><svg class="icon"><use href="#star"/></svg> Favorites <span id="count">0</span></button>
+    </nav>
+  </header>
+  <main id="workspace" class="empty">
+    <section class="workspace" aria-label="Function plotter">
+      <div id="intro">
+        <h2>Find similar curves</h2>
+        <p id="prompt">Enter a function or pick an example to see its graph and four curves with a similar shape.</p>
+      </div>
+      <form>
+        <label for="formula">f(x) =</label>
+        <input id="formula" spellcheck="false" autocapitalize="none" autocomplete="off" aria-label="Expression in x" aria-describedby="prompt error" maxlength="160" placeholder="e.g. sin(x) + x / 3" />
+        <button type="button" id="clear" aria-label="Clear and start over" title="Clear and start over" hidden><svg class="icon"><use href="#close"/></svg></button>
+        <button type="button" id="save" aria-label="Save to favorites" aria-pressed="false" title="Save to favorites"><svg class="icon"><use href="#star"/></svg></button>
+        <button type="submit" id="plot"><span id="action">Find curves</span> <svg class="icon"><use href="#arrow"/></svg></button>
+      </form>
+      <div id="error" role="alert"></div>
+      <div id="examples" role="group" aria-label="Example functions">
+        <span>Try</span>
+        {previews.map(({label,d,axis}) => (
+          <button data-expression={label}>
+            <svg class="preview" viewBox="0 0 200 74" aria-hidden="true" preserveAspectRatio="none">
+              <path d={`M100 0V74M0 ${axis}H200`} stroke="currentColor" opacity=".16" />
+              <path d={d} fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+            </svg>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div class="board">
+        <div class="toolbar">
+          <div class="legend"><i></i><span id="legend"></span></div>
+          <div class="zoom">
+            <button id="minus" aria-label="Zoom out" title="Zoom out"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+            <button id="plus" aria-label="Zoom in" title="Zoom in"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+          </div>
+        </div>
+        <div id="graph" tabindex="0" role="slider" aria-label="Trace the curve" aria-valuemin="-6" aria-valuemax="6" aria-valuenow="0">
+          <svg width="100%" height="100%" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#75f9c3" stop-opacity=".22"/><stop offset="100%" stop-color="#75f9c3" stop-opacity=".01"/></linearGradient>
+          </defs>
+          <g id="grid"></g>
+          <path id="area" fill="url(#wash)"></path>
+          <path id="overlay" fill="none" stroke="#ffbf8c" stroke-dasharray="6 5" stroke-width="2"></path>
+          <path id="curve" fill="none" stroke="#75f9c3" stroke-width="3" stroke-linejoin="round"></path>
+          <g id="trace" visibility="hidden"><path stroke="#c6d9d2" stroke-dasharray="3 4"></path><circle r="5" stroke="#14342f" stroke-width="2" fill="#fff"/></g>
+          </svg>
+        </div>
+        <div class="base"><span id="readout">Move over the graph to trace</span><span id="scale">x ∈ [−6, 6]</span></div>
+      </div>
+      <noscript>Enable JavaScript to draw curves in your browser.</noscript>
+    </section>
+    <section class="related" aria-labelledby="similar">
+      <h2 id="similar">Similar curves</h2>
+      <p><span class="hover-tip">Hover to compare. </span>Select a curve to plot it.</p>
+      <div id="results"></div>
+      <span id="announcement" role="status" class="sr-only"></span>
+    </section>
+  </main>
+  <footer><span>EdgeDB × Vercel Hackathon · 2024</span><span>By <a href="https://x.com/carlesmitjans">Carles Mitjans</a> &amp; <a href="https://www.fvila.dev/">Francesc Vila</a></span></footer>
+  <dialog id="modal" aria-labelledby="title">
+    <div class="dialog-title"><h2 id="title">How it works</h2><button id="dismiss" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div id="instructions">
+      <h3>Plot a function</h3>
+      <p>Type a function of x and press Enter. Try <code>2x^2 − 3</code>, <code>sin(pi*x)</code> or <code>exp(-x²)</code>. Angles use radians. Both log and ln are natural logarithms.</p>
+      <p>Use + and − to change the x range. The vertical scale adapts to the curve. Touch the plot, move the pointer or use the arrow keys to read coordinates.</p>
+      <h3>Compare shapes</h3>
+      <p>The original hackathon project used EdgeDB and OpenAI embeddings. This edition compares 241 samples from x = −6 to 6 against a local collection of functions and shows the four closest shapes.</p>
+      <p>Hover over a suggestion to overlay it in orange. Select it to explore its own matches.</p>
+      <h3>Keep your favorites</h3>
+      <p>The star saves the plotted expression in this browser. Your expressions stay on this device.</p>
+    </div>
+    <div id="saved" hidden></div>
+  </dialog>
+  <script>import '../app';</script>
+</body>
+</html>
