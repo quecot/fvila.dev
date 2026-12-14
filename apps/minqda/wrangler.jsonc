@@ -1,0 +1,11 @@
+{
+  "name": "minqda-local",
+  "compatibility_date": "2026-10-26",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "minqda.fvila.dev/*", "zone_name": "fvila.dev" }],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

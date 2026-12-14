@@ -1,0 +1,66 @@
+---
+import '../style.css';
+const social = {
+  title: 'Minqda · Explore interview themes',
+  description: 'Highlight passages in an interview, tag them by theme and compare what different people said. Your work stays in your browser.',
+  image: new URL('/og.png', Astro.site).href,
+  alt: 'A sample interview about cycling home at night, with passages highlighted for safety and route choice.',
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore interviews, highlight passages and compare themes. Minqda stores your projects in your own browser."/>
+    <link rel="icon" href="/minqda.svg" type="image/svg+xml" />
+    <title>Minqda · Qualitative analysis</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site?.href} />
+    <meta property="og:title" content={social.title} />
+    <meta property="og:description" content={social.description} />
+    <meta property="og:image" content={social.image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={social.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={social.title} />
+    <meta name="twitter:description" content={social.description} />
+    <meta name="twitter:image" content={social.image} />
+    <meta name="twitter:image:alt" content={social.alt} />
+  </head>
+  <body>
+    <header>
+      <div class="identity">
+        <button data-act="sidebar" class="icon mobile" aria-label="Documents and codes" data-icon="PanelLeft"></button>
+        <img src="/minqda.svg" alt="" width="32" height="32" />
+        <strong>minqda</strong>
+      </div>
+      <button id="project" data-act="projects" aria-label="Switch or manage projects"></button>
+      <div class="tools">
+        <button data-act="storage" id="storage" aria-label="Local storage information">Opening…</button>
+        <button class="icon" id="theme" data-act="theme" aria-label="Switch theme" data-icon="Moon"></button>
+        <button class="primary" id="export" aria-label="Export project" data-act="export" data-icon="Download">Export</button>
+      </div>
+    </header>
+    <div id="warning" role="alert" hidden></div>
+    <div id="board">
+      <aside id="sidebar" aria-label="Project"></aside>
+      <main id="main">
+        <div class="empty">
+          <h1>Opening Minqda…</h1>
+          <noscript>Enable JavaScript to work with the documents in your browser.</noscript>
+        </div>
+      </main>
+      <aside id="inspector" aria-label="Coded passages"></aside>
+    </div>
+    <button class="shade" aria-label="Close panel" data-act="dismiss"></button>
+    <div id="selection" hidden></div>
+    <div id="notice" role="status" hidden></div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <script>
+      import '../app';
+    </script>
+  </body>
+</html>

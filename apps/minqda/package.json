@@ -1,0 +1,20 @@
+{
+  "name": "minqda-local",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check && bun test",
+    "deploy": "bun run build && wrangler deploy --config wrangler.jsonc --no-autoconfig"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "fflate": "^0.8.4",
+    "lucide": "^1.91.0",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9"
+  }
+}
