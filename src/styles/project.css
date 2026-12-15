@@ -43,8 +43,9 @@
   border-radius: 50px;
 }
 .actions > a + a, .episodes a { border-bottom: 1px solid; padding-bottom: 1px; }
-.episodes { display: inline-flex; align-items: center; gap: 0.8em; white-space: nowrap; }
-.episodes span { color: var(--muted); }
+.episodes, .episode-links { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.65em 0.8em; }
+.episodes #series-label { color: var(--muted); }
+.episodes a { white-space: nowrap; }
 .media-frame:has(video:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 4px; }
 .media-frame { overflow: hidden; border-radius: var(--radius); background: var(--surface); }
 .media-frame video {

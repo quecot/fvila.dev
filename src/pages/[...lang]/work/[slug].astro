@@ -46,9 +46,11 @@ const back = home(lang) + (isExperiment ? '#experiments' : '?show=' + project.sl
           {episodes.length > 1 && (
             <span class="episodes" role="group" aria-labelledby="series-label">
               <span id="series-label">{seriesLabel[lang]}</span>
-              {episodes.map(({ href, label }) => (
-                <a href={href} target="_blank" rel="noopener" class="external" hreflang="ja">{label[lang]}<Icon name="upRight" /></a>
-              ))}
+              <span class="episode-links">
+                {episodes.map(({ href, label }) => (
+                  <a href={href} target="_blank" rel="noopener" class="external" hreflang="ja">{label[lang]}<Icon name="upRight" /></a>
+                ))}
+              </span>
             </span>
           )}
         </div>

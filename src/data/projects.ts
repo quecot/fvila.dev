@@ -475,7 +475,7 @@ export const experiments: Project[] = [
     actions: [
       { label: play, href: 'https://labs.google.com/pillowfort/title/23bd1c5f-ac7d-462e-b7c9-d6492247c263' },
     ],
-    youtube: ['iMZlW12b6QY', 'vYRomOwfCvI'],
+    youtube: ['iMZlW12b6QY', 'vYRomOwfCvI', 'JFRCjivlUro'],
     main: {
       src: 'fuji-torii-shrine-preview',
       video: 'fuji-torii-shrine',
