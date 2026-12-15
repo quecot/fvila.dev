@@ -14,9 +14,9 @@ export const socialText: Record<string, Copy> = {
     'バルセロナと愛知のどちらからでも制作実績を公開できるよう、スタジオのサイトと編集ツールを開発しました。',
   ),
   'salmon-visuals': copy(
-    'A film portfolio where you can choose what to watch next without interrupting the film that’s playing.',
-    'Un portfolio de vídeo donde puedes buscar la siguiente película sin interrumpir la que estás viendo.',
-    '映像を再生したまま、次に観たい作品を探せるポートフォリオです。',
+    'I built a custom video player for Salmøn Visuals. Press pause to see previews of the previous and next films.',
+    'Desarrollé un reproductor a medida para Salmøn Visuals. Al darle a pausa aparecen avances del proyecto anterior y del siguiente.',
+    'Salmøn Visuals専用の動画プレーヤーを作りました。一時停止すると、前後の作品のプレビューが表示されます。',
   ),
   'colors-co': copy(
     'A print shop where you can choose from 10,000 colours and order a print with your name on it.',
