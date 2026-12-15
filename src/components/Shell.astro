@@ -4,7 +4,7 @@ import { projects, experiments } from '../data/projects';
 import { portraitAlt, socialText } from '../data/sharing';
 import { productionOrigin } from '../data/publication';
 import Icon from './Icon.astro';
-import aichiMap from '../assets/link-cards/aichi.svg?url';
+import Place from './Place.astro';
 import '../styles/base.css';
 import '../styles/header.css';
 import '../styles/link-cards.css';
@@ -123,12 +123,7 @@ const schema = {
           <img class="mark" src="/favicon.svg?v=2" width="40" height="40" alt="" />
         </a>
         <div class="location">
-          <a class="place" href="https://www.google.com/maps/search/?api=1&query=Aichi%20Prefecture%2C%20Japan"
-            target="_blank" rel="noopener" aria-label={ui.placeMap[lang]}>
-            <span class="flag" aria-hidden="true"></span>
-            {ui.place[lang]}
-            <span class="link-card place-card" data-map={aichiMap} data-below aria-hidden="true"></span>
-          </a>
+          <Place lang={lang} />
           <time data-clock></time>
         </div>
         <nav class="navigation" aria-label={ui.nav[lang]}>
@@ -204,6 +199,7 @@ const schema = {
           copyButton.classList.add('copied');
           feedback.textContent = feedback.dataset.success!;
         } catch {
+          copyButton.classList.remove('copied');
           feedback.textContent = feedback.dataset.error!;
         }
         reset = window.setTimeout(() => {

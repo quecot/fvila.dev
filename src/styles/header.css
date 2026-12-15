@@ -71,7 +71,8 @@
 .mark { width: clamp(36px, 2.8vw, 44px); transition: transform 350ms var(--ease); }
 .brand:hover .mark { transform: rotate(-5deg) scale(1.05); }
 .location { display: flex; align-items: center; gap: 0.65em; font-weight: 400; }
-.place { position: relative; gap: inherit; transition: color 150ms ease; }
+.place { display: inline-flex; align-items: center; gap: inherit; min-height: 44px; transition: color 150ms ease; }
+.place-label { position: relative; display: flex; align-items: center; align-self: stretch; }
 .location time {
   font-variant-numeric: tabular-nums;
   color: var(--muted);

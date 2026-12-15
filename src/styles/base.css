@@ -132,7 +132,8 @@ footer, .about, .experiments {
   padding-top: clamp(24px, 2.4vw, 42px);
 }
 .address {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto max-content;
   align-items: center;
   gap: 0.32em;
   position: relative;
@@ -166,6 +167,13 @@ footer, .about, .experiments {
   font-weight: 400;
   letter-spacing: -0.02em;
 }
+.address .copied + [role='status'] {
+  grid-column: 2;
+  left: 50%;
+  right: auto;
+  width: max-content;
+  transform: translateX(-50%);
+}
 .bottom {
   display: flex;
   align-items: center;
@@ -194,6 +202,10 @@ footer, .about, .experiments {
   .bottom nav { gap: 0.8em; justify-content: space-between; }
   .bottom small { font-size: 12px; }
   .section-title { gap: 0.4em; font-size: 16px; }
+}
+/* Keep room for the longer Japanese confirmation to center under the button. */
+@media (max-width: 460px) {
+  :root:lang(ja) .address { font-size: min(6.36vw, (100vw - var(--edge) - 82px) / 12.1); }
 }
 @media (max-width: 355px) {
   .address { font-size: 6.08vw; }

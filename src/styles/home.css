@@ -334,7 +334,8 @@
   justify-content: space-between;
   margin-top: clamp(34px, 4vw, 76px);
 }
-.portrait img { border-radius: var(--radius); width: 100%; }
+.portrait .place { margin-block: -10px; }
+.portrait > img { border-radius: var(--radius); width: 100%; }
 .portrait figcaption { display: flex; align-items: center; gap: 0.7em; margin-top: 0.9em; font-size: var(--small); }
 .story { font-size: clamp(18px, 1.5vw, 30px); line-height: 1.43; letter-spacing: -0.035em; }
 .story p { text-wrap: balance; max-width: 53ch; }

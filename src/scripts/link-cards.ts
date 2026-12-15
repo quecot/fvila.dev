@@ -64,8 +64,18 @@ function hide() {
 }
 
 function position({ link, image, card }: Preview) {
-  // The header map stays inside its anchor so the whole card is clickable.
-  if (card !== image) return link.getClientRects().length > 0;
+  // Maps stay inside the text span so the flag and clock don't affect centering.
+  if (card !== image) {
+    if (!link.getClientRects().length || !card.offsetHeight) return false;
+    if (masthead.contains(link)) return true;
+    const label = card.parentElement!.getBoundingClientRect();
+    const header = masthead.getBoundingClientRect().bottom + 8;
+    const below = label.top - header < card.offsetHeight;
+    if (label.top < header || (below && label.bottom + card.offsetHeight > innerHeight)) return false;
+    card.toggleAttribute('data-below', below);
+    card.style.left = Math.max(8 - label.left, (label.width - card.offsetWidth) / 2) + 'px';
+    return true;
+  }
   const bounds = main.getBoundingClientRect();
   const rect = link.getBoundingClientRect();
   const header = masthead.getBoundingClientRect().bottom + 8;

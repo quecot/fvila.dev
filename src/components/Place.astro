@@ -1,0 +1,15 @@
+---
+import aichiMap from '../assets/link-cards/aichi.svg?url';
+import { ui, type Language } from '../data/site';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+---
+<a class="place" href="https://www.google.com/maps/search/?api=1&query=Aichi%20Prefecture%2C%20Japan"
+  target="_blank" rel="noopener" aria-label={ui.placeMap[lang]}>
+  <span class="flag" aria-hidden="true"></span>
+  <span class="place-label">
+    {ui.place[lang]}
+    <span class="link-card place-card" data-map={aichiMap} data-below aria-hidden="true"></span>
+  </span>
+</a>

@@ -49,6 +49,7 @@ export const ui = {
   language: copy('Language', 'Idioma', '言語'),
   collection: copy('Selected work', 'Proyectos destacados', '主な制作実績'),
   experiments: copy('Recent experiments', 'Experimentos recientes', '最近の実験'),
+  selectExperiment: copy('Select an experiment', 'Elige un experimento', '実験を選ぶ'),
   nextExperiment: copy('Next experiment', 'Siguiente experimento', '次の実験'),
   layout: copy('Project view', 'Vista de proyectos', '表示形式'),
   gallery: copy('Gallery', 'Galería', 'ギャラリー'),

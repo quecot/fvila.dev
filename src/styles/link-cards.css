@@ -32,13 +32,17 @@
 /* Keep the hover target continuous between the place name and the map. */
 .place-card {
   --pivot: 50%;
-  --map-width: min(260px, calc((100dvh - 70px) * 520 / 448));
+  --map-width: min(152px, calc((100dvh - 90px) * 520 / 448));
   position: absolute;
-  top: 100%;
-  left: max(-70px, 50% - var(--map-width) / 2);
+  bottom: 100%;
+  left: calc(50% - var(--map-width) / 2);
   width: var(--map-width);
+  aspect-ratio: 520 / 448;
+  border-radius: 12px;
   overflow: hidden;
 }
+.place-card[data-below] { top: 100%; bottom: auto; }
+.portrait .place-card { z-index: 10; }
 .place-card[data-open] { pointer-events: auto; }
 .place-card img { width: 100%; }
 @media (max-height: 220px) {

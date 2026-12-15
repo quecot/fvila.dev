@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import type { Project } from '../data/projects';
+import { ordinal, workPath, type Language } from '../data/site';
+
+interface Props { group: Project[]; index: number; lang: Language; label: string }
+const { group, index, lang, label } = Astro.props;
+const previews = [...group.slice(index + 1), ...group.slice(0, index)].slice(0, 3);
+---
+<details class="project-picker">
+  <summary>
+    <span class="sr-only">{label} </span>
+    <span class="picker-stack" aria-hidden="true">
+      {previews.map(item => (
+        <img src={'/work/' + item.slug + '-thumb.webp'} alt="" style={{ objectPosition: item.focus }} fetchpriority="low" />
+      ))}
+    </span>
+    <span>{ordinal(index + 1)} / {ordinal(group.length)}</span>
+    <Icon name="forward" />
+  </summary>
+  <ol class="picker-grid">
+    {group.map((item, i) => (
+      <li>
+        <a href={workPath(lang, item.slug)} aria-current={index === i ? 'page' : undefined}>
+          <span class="picker-cover">
+            <img src={'/work/' + item.slug + '-thumb.webp'} alt="" loading="lazy" style={{ objectPosition: item.focus }} />
+          </span>
+          <span class="picker-name"><span aria-hidden="true">{ordinal(i + 1)}</span> {item.name}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</details>
+
+<script>
+  const picker = document.querySelector<HTMLDetailsElement>('.project-picker')!;
+  const summary = picker.querySelector('summary')!;
+  const closeOutside = (event: Event) => {
+    if (picker.open && event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+  };
+  document.addEventListener('pointerdown', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  document.addEventListener('keydown', event => {
+    if (picker.open && event.key === 'Escape') {
+      picker.open = false;
+      summary.focus({ preventScroll: true });
+    }
+  });
+  window.addEventListener('pagehide', () => { picker.open = false; });
+</script>

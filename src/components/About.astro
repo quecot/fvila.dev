@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Place from './Place.astro';
 import { biography, lead } from '../data/bio';
 import { cv, ui, type Language } from '../data/site';
 interface Props { lang: Language }
@@ -13,7 +14,7 @@ const { lang } = Astro.props;
   <div class="biography">
     <figure class="portrait">
       <img src="/work/francesc.webp" width="840" height="1168" alt="Francesc Vila Subias" loading="lazy" />
-      <figcaption><span class="flag" aria-hidden="true"></span>{ui.place[lang]}</figcaption>
+      <figcaption><Place lang={lang} /></figcaption>
     </figure>
     <div class="story">
       <p class="statement">{lead[lang].map((phrase, index) =>

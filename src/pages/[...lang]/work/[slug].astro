@@ -1,10 +1,11 @@
 ---
 import Shell from '../../../components/Shell.astro';
+import ProjectPicker from '../../../components/ProjectPicker.astro';
 import Media from '../../../components/Media.astro';
 import CaseText from '../../../components/CaseText.astro';
 import Icon from '../../../components/Icon.astro';
 import { projects, experiments, seriesLabel, youtubeLinks } from '../../../data/projects';
-import { languages, home, ordinal, ui, workPath, type Language } from '../../../data/site';
+import { languages, home, ui, workPath, type Language } from '../../../data/site';
 import '../../../styles/project.css';
 
 export function getStaticPaths() {
@@ -25,9 +26,9 @@ const back = home(lang) + (isExperiment ? '#experiments' : '?show=' + project.sl
 ---
 <Shell lang={lang} title={project.name + ' · Francesc Vila'} description={project.intro[lang]} slug={project.slug}>
   <article class="case">
-    <nav class="trail" aria-label={ui.work[lang]}>
+    <nav class="trail" aria-label={isExperiment ? ui.experiments[lang] : ui.work[lang]}>
       <a href={back}><Icon name="previous" />{isExperiment ? ui.experiments[lang] : ui.back[lang]}</a>
-      <span>{ordinal(index + 1)} / {ordinal(group.length)}</span>
+      <ProjectPicker {group} {index} {lang} label={isExperiment ? ui.selectExperiment[lang] : ui.select[lang]} />
     </nav>
     <header class="case-header">
       <div>
