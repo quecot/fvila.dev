@@ -97,7 +97,9 @@ const playLabel = (name: string) => ({
   <noscript>
     <style is:global>
       .work .views, .work .controls, .work .filmstrip, .work[data-view] .clip-tools { display: none; }
-      .work[data-view] .projects { display: grid; gap: 1rem; height: auto; }
+      .work[data-view] .projects { display: grid; gap: 1rem; height: auto; background: none; clip-path: none; }
+      .work[data-view] .project-link { overflow: clip; }
+      .work[data-view] .stage:has(.project-link:focus-visible) { outline: none; }
       .work[data-view] .project { position: relative; opacity: 1; visibility: visible; pointer-events: auto; height: 48vw; }
       .work[data-view] .stage { height: auto; background: none; aspect-ratio: auto; }
     </style>

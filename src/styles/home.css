@@ -124,13 +124,23 @@
 /* The same set of project links serves all three views. */
 [data-view='gallery'] .stage {
   --inset: clamp(28px, 3.12vw, 60px);
-  background: #272322;
   border-radius: var(--radius);
   isolation: isolate;
   aspect-ratio: 2.48;
   touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
+}
+/* Round the composite once, so the pale poster cannot bleed through the gradient. */
+[data-view='gallery'] .projects {
+  position: relative;
+  height: 100%;
+  background: #272322;
+  clip-path: inset(0 round var(--radius));
+}
+[data-view='gallery'] .stage:has(.project-link:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
 }
 [data-view='gallery'] .project {
   position: absolute;
@@ -147,7 +157,6 @@
 }
 [data-view='gallery'] .project-link {
   height: 100%;
-  overflow: clip;
   grid-template-columns: auto 1fr;
   align-content: end;
   justify-items: start;
@@ -202,7 +211,7 @@
   position: absolute;
   inset: 0;
 }
-[data-view='gallery'] .art { z-index: -1; background: #141312; }
+[data-view='gallery'] .art { z-index: -1; border-radius: 0; background: #141312; }
 /* Keep controls fixed while the artwork and caption follow the gesture. */
 @media (prefers-reduced-motion: no-preference) {
   [data-view='gallery'] .project-link :is(.art, h3, .category, .year) {
