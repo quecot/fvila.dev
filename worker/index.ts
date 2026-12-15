@@ -18,7 +18,8 @@ export default {
     if (url.pathname === '/.well-known/search') return search(request);
     if (
       (request.method === 'GET' || request.method === 'HEAD') &&
-      /^\/(?:(?:es|ja)\/)?(?:work\/[a-z0-9-]+\/)?(?:index\.md)?$/.test(url.pathname)
+      (url.pathname === '/en' || url.pathname === '/en/' ||
+        /^\/(?:(?:es|ja)\/)?(?:work\/[a-z0-9-]+\/)?(?:index\.md)?$/.test(url.pathname))
     ) {
       return servePage(request, env.ASSETS, url);
     }

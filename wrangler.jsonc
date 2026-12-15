@@ -8,7 +8,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/index.md", "/work/*", "/es/*", "/ja/*", "/.well-known/search", "/clips/*"],
+    "run_worker_first": ["/", "/en", "/en/", "/index.md", "/work/*", "/es/*", "/ja/*", "/.well-known/search", "/clips/*"],
     "not_found_handling": "404-page"
   }
 }

@@ -142,6 +142,12 @@ const picker = masthead.querySelector<HTMLDetailsElement>('.language-compact')!;
 const toggle = picker.querySelector<HTMLElement>('summary')!;
 const options = Array.from(picker.querySelectorAll<HTMLAnchorElement>('a'));
 
+for (const link of document.querySelectorAll<HTMLAnchorElement>('.languages a[hreflang], #lang-list a[hreflang]')) {
+  link.addEventListener('click', () => {
+    document.cookie = `fvila_lang=${link.hreflang}; Path=/; Max-Age=31536000; Secure; SameSite=Lax`;
+  });
+}
+
 toggle.addEventListener('click', (event) => {
   if (event.detail !== 0 || picker.open) return;
   event.preventDefault();
