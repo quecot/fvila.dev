@@ -805,6 +805,73 @@ a,
     font-size: 15px;
   }
 }
+/* The main plot already uses a dark canvas in both themes. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0e1716;
+    --surface: #172523;
+    --raised: #233633;
+    --rule: #324642;
+    --muted: #adc1bb;
+    --green: #75e6b8;
+    background: var(--paper);
+    color: #edf5ef;
+  }
+  a { color: #d4ebe0; text-decoration-color: #617d73; }
+  nav button:hover, a:hover, #dismiss:hover { color: var(--green); }
+  #favorites, form, dialog, #results button, .empty #examples button {
+    background: var(--surface);
+    border-color: var(--rule);
+  }
+  dialog::backdrop { background: #030b0bbf; }
+  #count, #dismiss, #clear:hover, #save:enabled:hover, #examples button {
+    background: var(--raised);
+  }
+  form label, #save, #clear, #results .icon { color: var(--muted); }
+  input::placeholder { color: #98afa8; }
+  #save:hover, #save[aria-pressed='true'] .icon { color: #ffcb52; stroke: currentColor; }
+  #plot { color: #092b22; }
+  #plot:hover { background: #9bf2d1; }
+  #plot:disabled { background: var(--raised); color: var(--muted); }
+  #error:not(:empty) { color: #ffa991; }
+  #examples button[aria-pressed='true'], #examples button:hover {
+    background: #24483d;
+    color: #baffda;
+  }
+  .empty #examples button { color: inherit; }
+  .empty #examples button:is(:hover, :focus-visible),
+  #results button:is(:hover, :focus-visible) {
+    background: #1c302c;
+    border-color: #629c87;
+  }
+  .mini { background: #183c33; }
+  #results button:nth-child(2) .mini { background: #302941; }
+  #results button:nth-child(3) .mini { background: #3c3023; }
+  #results button:nth-child(4) .mini { background: #1c3444; }
+  .mini, .preview { color: var(--green); }
+  #results button:nth-child(2) .mini,
+  #examples button:is(:nth-of-type(2), :nth-of-type(6)) .preview { color: #c6a6f6; }
+  #results button:nth-child(3) .mini,
+  #examples button:nth-of-type(3) .preview { color: #ffbb78; }
+  #results button:nth-child(4) .mini,
+  #examples button:nth-of-type(4) .preview { color: #84c9fb; }
+  #examples button:nth-of-type(5) .preview { color: #ff989d; }
+  button:focus-visible, a:focus-visible { outline-color: var(--green); }
+  form:has(input:focus) {
+    border-color: var(--green);
+    outline-color: var(--green);
+    box-shadow: 0 0 0 3px #75e6b820;
+  }
+  form:has(input[aria-invalid]) {
+    border-color: #ffa991;
+    outline-color: #ffa991;
+    box-shadow: 0 0 0 3px #ffa99120;
+  }
+  .board:has(#graph:focus-visible) {
+    box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--green);
+  }
+}
 @media (forced-colors: active) {
   form:has(input:focus),
   :focus-visible {
