@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "snake-fvila",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "snake.fvila.dev/*", "zone_name": "fvila.dev" }],
+  "assets": {
+    "directory": "./dist-production",
+    "not_found_handling": "404-page"
+  }
+}

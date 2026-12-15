@@ -1,0 +1,19 @@
+{
+  "name": "fvila-snake",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:production": "FVILA_LIVE=1 astro build",
+    "check": "astro check && tsc --noEmit && bun test",
+    "deploy:preview": "bun run build && wrangler deploy --config wrangler.jsonc --no-autoconfig",
+    "art": "bun scripts/art.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}
