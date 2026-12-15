@@ -127,11 +127,7 @@ const schema = {
             target="_blank" rel="noopener" aria-label={ui.placeMap[lang]}>
             <span class="flag" aria-hidden="true"></span>
             {ui.place[lang]}
-            <span class="link-card place-card" data-map={aichiMap} data-below aria-hidden="true">
-              <span class="osaka">{ui.osaka[lang]}</span>
-              <span class="tokyo">{ui.tokyo[lang]}</span>
-              <span class="aichi">{lang === 'ja' ? '愛知県' : 'Aichi'}</span>
-            </span>
+            <span class="link-card place-card" data-map={aichiMap} data-below aria-hidden="true"></span>
           </a>
           <time data-clock></time>
         </div>

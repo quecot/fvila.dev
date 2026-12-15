@@ -135,8 +135,7 @@
   .navigation a[aria-current]::before {
     width: 5px;
     height: 5px;
-    right: calc(50% - 2.5px);
-    bottom: 3px;
+    right: calc(100% + 5px);
   }
   .languages { display: none; }
   .language-compact { position: relative; display: block; margin-right: -5px; }
@@ -188,10 +187,14 @@
   }
 }
 @media (max-width: 374px) {
-  .navigation { font-size: 15px; gap: clamp(10px, calc(15vw - 38px), 17px); }
+  .navigation { font-size: 15px; gap: clamp(13px, calc(15vw - 38px), 17px); }
+  .navigation a[aria-current]::before { right: calc(100% + 4px); }
   .mark { width: 32px; }
   .brand { margin-left: -6px; }
   .language-compact { margin-right: -7px; }
+}
+@media (max-width: 340px) {
+  .navigation:lang(es) { font-size: 14px; }
 }
 @media (max-height: 460px) {
   :root { --rail: 48px; --fade-height: 30px; --fade-tail: 15px; }

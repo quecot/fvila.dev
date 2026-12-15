@@ -46,8 +46,6 @@ export const ui = {
   contact: copy('Contact', 'Contacto', '連絡先'),
   place: copy('Aichi, Japan', 'Aichi, Japón', '愛知県'),
   placeMap: copy('Aichi, Japan · Open in Google Maps', 'Aichi, Japón · Abrir en Google Maps', '愛知県をGoogle マップで開く'),
-  osaka: copy('Osaka', 'Osaka', '大阪'),
-  tokyo: copy('Tokyo', 'Tokio', '東京'),
   language: copy('Language', 'Idioma', '言語'),
   collection: copy('Selected work', 'Proyectos destacados', '主な制作実績'),
   experiments: copy('Recent experiments', 'Experimentos recientes', '最近の実験'),
