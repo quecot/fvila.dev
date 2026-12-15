@@ -19,6 +19,10 @@ const { lang, src, poster, caption } = Astro.props;
       }, { once: true });
     }
   </script>
+  <div class="player-feedback">
+    <span role="status" data-loading={ui.loadingVideo[lang]} data-error={ui.videoError[lang]}></span>
+    <button type="button" hidden>{ui.retryVideo[lang]}</button>
+  </div>
   <div class="transport" hidden>
     <button type="button" class="transport-play" aria-label={ui.play[lang]}
       data-play={ui.play[lang]} data-pause={ui.pause[lang]}>

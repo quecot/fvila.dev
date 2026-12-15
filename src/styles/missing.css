@@ -19,6 +19,7 @@
 }
 .zero {
   position: relative;
+  z-index: 1;
   flex: none;
   width: .74em;
   aspect-ratio: 1;
@@ -32,13 +33,22 @@
 .zero svg {
   width: 100%;
   overflow: visible;
-  transform: translate(var(--x, 0%), var(--y, 0%)) rotate(var(--tilt, -9deg));
-  transition: transform 490ms var(--spring);
+  transform: translate(var(--x, 0px), var(--y, 0px)) var(--stretch, scale(1)) rotate(var(--tilt, -9deg));
+  transition: transform 460ms cubic-bezier(.27, 1.6, .46, 1);
 }
+.zero[data-held] { cursor: grabbing; }
+.zero[data-held]:not([data-drag]) svg {
+  transform: translateY(3%) scale(1.055, .88) rotate(-4deg);
+  transition: transform 95ms var(--ease);
+}
+.zero[data-held]:not([data-drag]) .lid { transform: scaleY(.72); }
 .zero[data-drag] svg {
-  transform: translate(var(--x), var(--y)) rotate(var(--tilt)) scale(1.05, .96);
   transition: none;
 }
+.missing-number > span { transition: transform 360ms var(--spring); }
+.missing-number:has([data-drag]) > span { transition: none; }
+.missing-number > span:first-child { transform: translateX(var(--left-push, 0px)) rotate(var(--left-lean, 0deg)); }
+.missing-number > span:last-child { transform: translateX(var(--right-push, 0px)) rotate(var(--right-lean, 0deg)); }
 .zero .face {
   transform: translate(var(--look-x, 0px), var(--look-y, 0px));
   transition: transform 200ms var(--ease);
@@ -47,14 +57,17 @@
   transform: translate(var(--eye-x, -5px), var(--eye-y, -3px));
   transition: transform 100ms var(--ease);
 }
-.zero .eye { transform-origin: 0 0; }
-.zero :is(.surprised, .happy, .wink),
-.zero:is([data-face], [data-drag]) .lost,
-.zero[data-face="wink"]:not([data-drag]) .right { display: none; }
-.zero[data-drag] .surprised,
-.zero[data-face="surprised"] .surprised,
-.zero[data-face="happy"]:not([data-drag]) .happy,
-.zero[data-face="wink"]:not([data-drag]) .wink { display: inline; }
+.zero :is(.eye, .lid, .wink) { transform-origin: 0 0; }
+.zero .lid { transition: transform 170ms var(--spring); }
+.zero .wink { transform: scale(0); transition: transform 80ms ease-in; }
+.zero[data-face="wink"]:not([data-drag]) .lid.right {
+  transform: scaleY(0);
+  transition: transform 95ms ease-in;
+}
+.zero[data-face="wink"]:not([data-drag]) .wink {
+  transform: scale(1);
+  transition: transform 180ms var(--spring);
+}
 @media (prefers-reduced-motion: no-preference) {
   .zero .eye { animation: blink 5.2s 1.4s infinite; }
   @keyframes blink {
@@ -63,10 +76,12 @@
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .zero:not([data-drag]):hover svg { --tilt: 6deg; }
+  .zero:not([data-held]):hover svg { --tilt: 6deg; }
 }
 @media (prefers-reduced-motion: reduce) {
   .zero { cursor: pointer; touch-action: manipulation; }
+  /* Also stop a rebound already in progress when the preference changes. */
+  .missing-number :is(span, svg, .face, .pupil, .lid, .wink) { transition: none; }
 }
 .missing h1 {
   margin-block: clamp(32px, 5svh, 64px) clamp(22px, 3svh, 36px);
@@ -99,7 +114,12 @@
   background: var(--ink);
 }
 .missing-actions .icon { transition: transform 360ms var(--spring); }
-.missing-actions a:is(:hover, :focus-visible) .icon-previous { transform: translateX(-20%); }
+.missing-actions a:focus-visible .icon-previous { transform: translateX(-20%); }
 .missing-actions [data-surprise] .icon { width: 1.36em; height: 1.36em; transform: rotate(13deg); }
-.missing-actions [data-surprise]:is(:hover, :focus-visible) { color: var(--link-hover); }
-.missing-actions [data-surprise]:is(:hover, :focus-visible) .icon { transform: rotate(103deg); }
+.missing-actions [data-surprise]:is(:active, :focus-visible) { color: var(--link-hover); }
+.missing-actions [data-surprise]:is(:active, :focus-visible) .icon { transform: rotate(103deg); }
+@media (hover: hover) {
+  .missing-actions a:hover .icon-previous { transform: translateX(-20%); }
+  .missing-actions [data-surprise]:hover { color: var(--link-hover); }
+  .missing-actions [data-surprise]:hover .icon { transform: rotate(103deg); }
+}

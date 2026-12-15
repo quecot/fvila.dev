@@ -16,11 +16,49 @@ export function mountPlayer(root: HTMLElement) {
   const tip = bar.querySelector<HTMLElement>('.scrub-time')!;
   const current = bar.querySelector('.elapsed')!;
   const end = bar.querySelector('.duration')!;
+  const status = root.querySelector<HTMLElement>('.player-feedback [role=status]')!;
+  const retry = root.querySelector<HTMLButtonElement>('.player-feedback button')!;
+  let loadingTimer: number | undefined;
   let timeout: number | undefined;
   let frame = 0;
   let drag: { id: number; direct: boolean; resume: boolean } | undefined;
   let revealOnly = false;
   let mouse = false;
+
+  function clearFeedback() {
+    clearTimeout(loadingTimer);
+    status.textContent = '';
+    retry.hidden = true;
+    root.removeAttribute('data-waiting');
+    root.removeAttribute('data-failed');
+  }
+  function retryPlayback() {
+    const keyboard = retry.matches(':focus-visible');
+    clearFeedback();
+    video.load();
+    video.play().catch(state);
+    if (keyboard) play.focus({ preventScroll: true });
+  }
+  retry.addEventListener('click', retryPlayback);
+  video.addEventListener('waiting', () => {
+    clearTimeout(loadingTimer);
+    loadingTimer = window.setTimeout(() => {
+      if (video.paused || video.error || drag || video.readyState >= video.HAVE_FUTURE_DATA) return;
+      root.setAttribute('data-waiting', '');
+      status.textContent = status.dataset.loading!;
+    }, 450);
+  });
+  for (const event of ['playing', 'canplay', 'emptied']) video.addEventListener(event, clearFeedback);
+  video.addEventListener('pause', () => {
+    if (!video.error) clearFeedback();
+  });
+  video.addEventListener('error', () => {
+    if (!video.hasAttribute('src') || !video.error) return;
+    clearFeedback();
+    root.setAttribute('data-failed', '');
+    status.textContent = status.dataset.error!;
+    retry.hidden = false;
+  });
 
   function hide() {
     clearTimeout(timeout);
@@ -81,6 +119,7 @@ export function mountPlayer(root: HTMLElement) {
   }
   function toggle() {
     reveal();
+    if (video.error) return retryPlayback();
     if (!video.paused) video.pause();
     else video.play().catch(state);
   }

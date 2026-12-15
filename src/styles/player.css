@@ -12,6 +12,47 @@
   user-select: none;
 }
 .player[data-ready] video { cursor: pointer; touch-action: manipulation; }
+.player-feedback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  gap: .6em 1em;
+  pointer-events: none;
+  transition: background-color 160ms;
+}
+.player[data-waiting] .player-feedback span {
+  display: flex;
+  gap: .65em;
+  align-items: center;
+  background: #10100fd9;
+  padding: .8em 1.1em;
+  border-radius: 2em;
+}
+.player[data-waiting] .player-feedback span::before {
+  content: '';
+  width: .65em;
+  height: .65em;
+  background: var(--accent);
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .player[data-waiting] .player-feedback span::before { animation: buffering 700ms ease-in-out infinite alternate; }
+  @keyframes buffering { to { opacity: .45; scale: .75; } }
+}
+.player[data-failed] .player-feedback { background: #10100fc9; }
+.player-feedback button {
+  pointer-events: auto;
+  color: #161614;
+  background: white;
+  padding: .8em 1em;
+  min-height: 40px;
+  border-radius: 2em;
+  transition: scale 220ms var(--spring), background 150ms;
+}
 .player .transport:not([hidden]) {
   position: absolute;
   inset: auto 0 0;
@@ -31,11 +72,13 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  transition: background 180ms;
+  transition: background 150ms, scale 240ms var(--spring);
 }
 @media (hover: hover) and (pointer: fine) {
   .player .transport button:hover { background: #ffffff20; }
+  .player-feedback button:hover { background: #eee; }
 }
+.player button:not([hidden]):active { scale: .9; transition-duration: 85ms; }
 .player .transport :is(button,input):focus-visible {
   outline: 2px solid white;
   outline-offset: -2px;

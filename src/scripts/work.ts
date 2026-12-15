@@ -12,6 +12,7 @@ const thumbs = Array.from(work.querySelectorAll<HTMLButtonElement>('.thumb'));
 const views = Array.from(work.querySelectorAll<HTMLButtonElement>('[data-mode]'));
 const counter = work.querySelector('[data-current]')!;
 const voice = work.querySelector('[data-announcer]')!;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const url = new URL(window.location.href);
 // Older gallery links to games now open the corresponding experiment.
 const selection = url.searchParams.get('show');
@@ -25,7 +26,7 @@ let current = Math.max(
   slides.findIndex((slide) => slide.dataset.key === selection),
 );
 
-function show(index: number, announce = true) {
+function show(index: number, source: 'initial' | 'swipe' | 'select' = 'select') {
   const previous = current;
   current = (index + slides.length) % slides.length;
   const item = slides[current];
@@ -36,17 +37,19 @@ function show(index: number, announce = true) {
     stage.dataset.direction = index > previous ? 'next' : 'previous';
   }
   counter.textContent = ordinal(current + 1);
+  stage.toggleAttribute('data-swipe', source === 'swipe');
   work.dataset.view = mode;
   views.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
   slides.forEach((slide, i) => {
     const active = i === current;
     slide.classList.toggle('selected', active);
+    slide.toggleAttribute('data-leaving', source === 'swipe' && i === previous);
     slide.inert = gallery && !active;
     thumbs[i].setAttribute('aria-pressed', String(active));
     if (active) slide.querySelector('img')!.loading = 'eager';
   });
   previews.setView(mode, item);
-  if (!announce) return;
+  if (source === 'initial') return;
   if (gallery) {
     const name = item.dataset.title;
     const lang = document.documentElement.lang;
@@ -62,13 +65,24 @@ function show(index: number, announce = true) {
   history.replaceState(history.state, '', next);
 }
 
+let viewAnimation: Animation | undefined;
 views.forEach((button) =>
   button.addEventListener('click', () => {
+    if (mode === button.dataset.mode) return;
+    viewAnimation?.cancel();
     mode = button.dataset.mode!;
     show(current);
+    if (!reduced.matches) {
+      viewAnimation = stage.animate(
+        [{ opacity: .55, translate: '0 6px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 210, easing: 'cubic-bezier(.2,.74,.2,1)' },
+      );
+    }
   }),
 );
-thumbs.forEach((button, i) => button.addEventListener('click', () => show(i)));
+thumbs.forEach((button, i) => button.addEventListener('click', () => {
+  if (i !== current) show(i);
+}));
 work.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => {
   button.addEventListener('click', () => show(current + Number(button.dataset.step)));
 });
@@ -89,29 +103,64 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-let origin: { x: number; y: number; id: number } | undefined;
+let origin: { x: number; y: number; id: number; width: number } | undefined;
 let dragged = false;
+stage.addEventListener('transitionend', (event) => {
+  if (event.propertyName === 'opacity' && event.target instanceof HTMLElement && event.target.hasAttribute('data-leaving')) {
+    event.target.removeAttribute('data-leaving');
+  }
+});
 stage.addEventListener('pointerdown', (event) => {
+  if (!event.isPrimary || event.button !== 0) return;
   dragged = false;
-  if (mode !== 'gallery' || !event.isPrimary || event.button !== 0) return;
+  if (mode !== 'gallery') return;
   const link = (event.target as Element).closest('.project-link');
   if (!link) return;
-  origin = { x: event.clientX, y: event.clientY, id: event.pointerId };
+  origin = { x: event.clientX, y: event.clientY, id: event.pointerId, width: stage.clientWidth };
   link.setPointerCapture(event.pointerId);
 });
-stage.addEventListener('pointerup', (event) => {
+function finishGesture() {
+  origin = undefined;
+  stage.removeAttribute('data-drag');
+  stage.style.removeProperty('--pull');
+  stage.style.removeProperty('--zoom');
+}
+function trackGesture(event: PointerEvent) {
   if (!origin || event.pointerId !== origin.id) return;
   const dx = event.clientX - origin.x;
   const dy = event.clientY - origin.y;
-  origin = undefined;
-  if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.35) {
-    dragged = true;
-    show(current + (dx < 0 ? 1 : -1));
+  // Once a gesture has left the tap area, coming back must never open the link.
+  if (Math.hypot(dx, dy) > 8) dragged = true;
+  if (!dragged || mode !== 'gallery') return;
+  const horizontal = Math.abs(dx) > Math.abs(dy) * 1.35;
+  const travel = Math.min(16, origin.width * .027);
+  if (horizontal && Math.abs(dx) > 38) {
+    // The old slide becomes inert. Keep the pointer on the stage until release
+    // and consume the gesture here so a long swipe only advances one project.
+    if (event.type === 'pointermove') stage.setPointerCapture(event.pointerId);
+    // Carry the outgoing frame a little further instead of snapping it back.
+    stage.style.setProperty('--exit-x', Math.sign(dx) * travel + 'px');
+    stage.style.setProperty('--exit-scale', String(1 + 2 * travel / origin.width));
+    finishGesture();
+    show(current + (dx < 0 ? 1 : -1), 'swipe');
+    return;
   }
-});
-stage.addEventListener('pointercancel', () => {
-  origin = undefined;
-});
+  if (reduced.matches || (!horizontal && !stage.hasAttribute('data-drag'))) return;
+  const distance = Math.max(0, Math.abs(dx) - 8);
+  const offset = Math.sign(dx) * travel * Math.tanh(distance * .32 / travel);
+  stage.setAttribute('data-drag', '');
+  stage.style.setProperty('--pull', offset + 'px');
+  stage.style.setProperty('--zoom', String(1 + 2 * Math.abs(offset) / origin.width));
+}
+stage.addEventListener('pointermove', trackGesture);
+function release(event: PointerEvent) {
+  if (!origin || event.pointerId !== origin.id) return;
+  if (event.type === 'pointerup') trackGesture(event);
+  if (origin) finishGesture();
+}
+stage.addEventListener('pointerup', release);
+stage.addEventListener('pointercancel', release);
+stage.addEventListener('lostpointercapture', release);
 stage.addEventListener(
   'click',
   (event) => {
@@ -122,7 +171,7 @@ stage.addEventListener(
   },
   true,
 );
-show(current, false);
+show(current, 'initial');
 
 // Leave the full clip unloaded until the visitor opens the viewer.
 const video = viewer.querySelector('video')!;
@@ -150,11 +199,14 @@ work.querySelectorAll<HTMLButtonElement>('.clip').forEach((button) => {
     });
   });
 });
-viewer.addEventListener('close', () => {
+viewer.addEventListener('close', async () => {
   video.pause();
+  previews.sync();
+  // Leave the final frame in place while the native dialog fades out.
+  await Promise.allSettled(viewer.getAnimations().map(animation => animation.finished));
+  if (viewer.open) return;
   video.removeAttribute('src');
   video.load();
-  previews.sync();
 });
 viewer.addEventListener('click', (event) => {
   if (event.target === viewer) viewer.close();

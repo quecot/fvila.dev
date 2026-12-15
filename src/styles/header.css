@@ -69,7 +69,7 @@
 }
 .brand { min-width: 44px; margin-right: clamp(27px, 3.25vw, 76px); }
 .mark { width: clamp(36px, 2.8vw, 44px); transition: transform 350ms var(--ease); }
-.brand:hover .mark { transform: rotate(-5deg) scale(1.05); }
+.brand:active .mark { transform: scale(.92); transition-duration: 85ms; }
 .location { display: flex; align-items: center; gap: 0.65em; font-weight: 400; }
 .place { display: inline-flex; align-items: center; gap: inherit; min-height: 44px; transition: color 150ms ease; }
 .place-label { position: relative; display: flex; align-items: center; align-self: stretch; }
@@ -99,6 +99,8 @@
 }
 @media (hover: hover) {
   .navigation a:hover, .place:hover { color: var(--link-hover); }
+  .brand:hover:not(:active) .mark { transform: rotate(-5deg) scale(1.05); }
+  .languages a:hover { color: var(--ink); }
 }
 
 .language-compact { display: none; }
@@ -115,7 +117,7 @@
   margin-right: clamp(24px, 2.4vw, 54px);
 }
 .languages a { color: var(--muted); transition: color 160ms; }
-.languages a[aria-current], .languages a:hover { color: var(--ink); }
+.languages a[aria-current] { color: var(--ink); }
 .languages a + a::before {
   content: '/';
   color: var(--divider);
@@ -166,6 +168,11 @@
     border-radius: 12px;
     background: var(--paper);
     box-shadow: 0 8px 26px #0001;
+    transform-origin: top right;
+  }
+  .language-compact[open] #lang-list { animation: open-language 180ms var(--ease); }
+  @keyframes open-language {
+    from { opacity: 0; transform: translateY(-4px) scale(.97); }
   }
   #lang-list a {
     display: flex;
@@ -177,7 +184,11 @@
     font-weight: 400;
     letter-spacing: -0.02em;
   }
-  #lang-list a:is(:hover, :focus-visible) { background: var(--surface); }
+  #lang-list a { transition: background-color 150ms; }
+  #lang-list a:is(:active, :focus-visible) { background: var(--surface); }
+  @media (hover: hover) {
+    #lang-list a:hover { background: var(--surface); }
+  }
   #lang-list a[aria-current] { font-weight: 500; }
   #lang-list a[aria-current]::after {
     content: '';

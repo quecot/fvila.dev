@@ -90,12 +90,41 @@ a:focus-visible, button:focus-visible, video:focus-visible {
   white-space: nowrap;
 }
 .skip-link:focus { position: fixed; z-index: 31; top: 8px; left: 8px; padding: 1em; background: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.language-compact, .project-picker):not([open])::details-content {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease, content-visibility 120ms allow-discrete;
+  }
+}
 .case-phrase { white-space: nowrap; }
 .external, .bottom a, .section-title { display: inline-flex; align-items: center; }
 .external, .bottom a { gap: 0.24em; }
 .external .icon { width: 1em; height: 1em; }
 .external .icon, .bottom .icon { transition: transform 320ms var(--spring); }
-a:is(:hover, :focus-visible) .icon-upRight { transform: translate(10%, -10%); }
+@media (hover: hover) {
+  a:hover .icon-upRight { transform: translate(10%, -10%); }
+  .bottom a:hover, .address a:hover { color: var(--link-hover); }
+  .bottom a[href='#top']:hover .icon { transform: translateY(-14%); }
+  .address button:hover { background: var(--surface); }
+}
+a:focus-visible .icon-upRight { transform: translate(10%, -10%); }
+.bottom a { transition: color 150ms; }
+:is(.actions, .missing-actions) > a:first-child {
+  transition: background-color 150ms, scale 240ms var(--spring);
+}
+@media (hover: hover) {
+  :is(.actions, .missing-actions) > a:first-child:hover {
+    background-color: color-mix(in srgb, var(--ink) 88%, var(--paper));
+  }
+}
+:is(.actions, .missing-actions) > a:first-child:active {
+  scale: .956;
+  transition-duration: 85ms;
+}
+:where(.masthead, .bottom, .address, .story, .experiments p, .trail, .about-header) a:active {
+  color: var(--link-hover);
+}
 
 .flag {
   display: inline-grid;
@@ -144,8 +173,7 @@ footer, .about, .experiments {
   font-weight: 500;
   letter-spacing: -0.057em;
 }
-.address a { margin-left: -0.04em; transition: color 250ms; }
-.address a:hover { color: var(--link-hover); }
+.address a { margin-left: -0.04em; transition: color 150ms; }
 .address button {
   display: grid;
   place-items: center;
@@ -153,12 +181,23 @@ footer, .about, .experiments {
   width: max(40px, 0.62em);
   border-radius: 50%;
   border: 1px solid var(--control-border);
-  transition: background-color 200ms;
+  transition: background-color 150ms, scale 250ms var(--spring);
 }
-.address button:hover { background: var(--surface); }
-.address .icon { width: 44%; height: 44%; stroke-width: 2; }
-.address .icon-check, .address .copied .icon-copy { display: none; }
-.address .copied .icon-check { display: block; }
+.address button:active { scale: .9; transition-duration: 85ms; }
+.address .icon {
+  grid-area: 1 / 1;
+  width: 44%;
+  height: 44%;
+  stroke-width: 2;
+  transition: opacity 130ms, transform 260ms var(--spring);
+}
+.address .icon-check { opacity: 0; transform: scale(.55) rotate(-16deg); }
+.address .copied .icon-copy { opacity: 0; transform: scale(.65) rotate(12deg); }
+.address .copied .icon-check { opacity: 1; transform: none; }
+.address [role='status']:not(:empty) { animation: copy-in 180ms var(--ease); }
+@keyframes copy-in {
+  from { opacity: 0; translate: 0 -3px; }
+}
 .address [role='status'] {
   position: absolute;
   right: 0;
@@ -186,7 +225,7 @@ footer, .about, .experiments {
 }
 .bottom nav { display: flex; flex-wrap: wrap; gap: 2em; }
 .bottom small { font-size: 1em; color: var(--muted); font-weight: 400; }
-.bottom a[href='#top']:is(:hover, :focus-visible) .icon { transform: translateY(-14%); }
+.bottom a[href='#top']:focus-visible .icon { transform: translateY(-14%); }
 
 @media (max-width: 820px) {
   .bottom { flex-wrap: wrap; }

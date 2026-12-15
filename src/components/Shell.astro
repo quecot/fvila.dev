@@ -161,7 +161,7 @@ const schema = {
       <footer id="contact">
         <div class="section-title"><Icon name="mail" /><h2>{ui.write[lang]}</h2></div>
         <div class="address">
-          <a href={'mailto:' + mail}>{mail}</a>
+          <a href={'mailto:' + mail} target="_blank" rel="noopener">{mail}</a>
           <button data-copy={mail} aria-label={ui.emailCopy[lang]} title={ui.emailCopy[lang]}>
             <Icon name="copy" /><Icon name="check" />
           </button>

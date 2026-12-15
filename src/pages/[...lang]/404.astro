@@ -26,18 +26,16 @@ const paths = [...projects, ...experiments].map(item => workPath(lang, item.slug
           <g class="face">
             {[74, 126].map((x, i) => (
               <g transform={'translate(' + x + ' 84)'}>
-                <g class:list={['eye', { right: i === 1 }]}>
-                  <ellipse rx="24" ry="31" fill="#fff" />
-                  <ellipse class="pupil" cx="0" cy="0" rx="11" ry="15" />
+                <g class:list={['lid', { right: i === 1 }]}>
+                  <g class="eye">
+                    <ellipse rx="24" ry="31" fill="#fff" />
+                    <ellipse class="pupil" cx="0" cy="0" rx="11" ry="15" />
+                  </g>
                 </g>
+                {i === 1 && <path class="wink" d="M-18 4Q0 -13 18 4" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" />}
               </g>
             ))}
-            <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round">
-              <path class="lost" d="M82 148Q96 136 115 140" />
-              <path class="happy" d="M69 132C77 156 117 163 133 130" />
-              <path class="wink" d="M108 88Q126 71 144 88M84 143Q104 151 119 134" />
-            </g>
-            <ellipse class="surprised" cx="100" cy="145" rx="13" ry="17" />
+            <path class="mouth" d="M82 148C91.33 140 102.33 137.33 115 140C102.33 137.33 91.33 140 82 148Z" stroke="currentColor" stroke-width="7" stroke-linejoin="round" />
           </g>
         </svg>
       </button>

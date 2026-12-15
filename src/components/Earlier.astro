@@ -39,10 +39,12 @@ const { lang } = Astro.props;
     width: clamp(40px, 3.1vw, 56px);
     background: var(--surface);
     border: 0;
-    transition: opacity 180ms, transform 180ms var(--ease);
+    transition: opacity 180ms, color 150ms, transform 180ms var(--ease);
   }
   .steps .round:disabled { opacity: .36; cursor: default; }
-  .steps .round:enabled:hover { color: var(--link-hover); }
+  @media (hover: hover) {
+    .steps .round:enabled:hover, a:hover .external { color: var(--link-hover); }
+  }
   ul {
     --columns: 4;
     display: grid;
@@ -66,8 +68,8 @@ const { lang } = Astro.props;
   li { min-width: 0; scroll-snap-align: start; }
   a { display: grid; gap: 0.55em; border-top: 1px solid var(--line); padding-block: 1em 0.5em; }
   a:focus-visible { outline-offset: -3px; }
-  .external { font-size: clamp(17px, 1.4vw, 28px); font-weight: 500; letter-spacing: -0.04em; }
-  a:is(:hover, :focus-visible) .external { color: var(--link-hover); }
+  .external { font-size: clamp(17px, 1.4vw, 28px); font-weight: 500; letter-spacing: -0.04em; transition: color 150ms; }
+  a:is(:active, :focus-visible) .external { color: var(--link-hover); }
   a > span + span { font-size: var(--small); color: var(--muted); max-width: 30ch; text-wrap: pretty; }
   a > span + span:lang(ja) { letter-spacing: normal; line-height: 1.6; text-wrap: balance; }
   a > span > span { white-space: nowrap; }
