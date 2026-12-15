@@ -2,8 +2,6 @@ import {
   createElement,
   PanelLeft,
   Download,
-  Moon,
-  Sun,
   FileText,
   Plus,
   Check,
@@ -27,8 +25,6 @@ import { quote } from './files';
 export const icons = {
   PanelLeft,
   Download,
-  Moon,
-  Sun,
   FileText,
   Plus,
   Check,

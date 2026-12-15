@@ -29,22 +29,13 @@ let status = '';
 let pending = Promise.resolve();
 let failed = false;
 let timer: ReturnType<typeof setTimeout>;
-let dark = matchMedia('(prefers-color-scheme: dark)').matches;
-try {
-  dark = (localStorage.getItem('minqda-theme') ?? (dark ? 'dark' : 'light')) === 'dark';
-} catch {}
 const current = () => state.projects.find((p) => p.id === state.active);
 const source = () => current()?.docs.find((d) => d.id === current()?.current);
 const closePanels = () => delete document.body.dataset.panel;
 const compact = () => matchMedia('(max-width: 1100px)').matches;
-const toggleTheme = () => {
-  document.documentElement.classList.toggle('dark', dark);
-  el('theme').innerHTML = icon(dark ? 'Sun' : 'Moon');
-};
 for (const button of document.querySelectorAll<HTMLElement>('[data-icon]')) {
   button.insertAdjacentHTML('afterbegin', icon(button.dataset.icon as keyof typeof icons));
 }
-toggleTheme();
 
 function notify(text: string) {
   clearTimeout(timer);
@@ -440,13 +431,6 @@ document.addEventListener('click', async (event) => {
   if (!button) return;
   const { act, id: key = '' } = button.dataset;
   switch (act) {
-    case 'theme':
-      dark = !dark;
-      toggleTheme();
-      try {
-        localStorage.setItem('minqda-theme', dark ? 'dark' : 'light');
-      } catch {}
-      return;
     case 'storage':
       modal(
         status,

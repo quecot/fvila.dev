@@ -31,18 +31,20 @@
     sans-serif;
   letter-spacing: -0.012em;
 }
-:root.dark {
-  color-scheme: dark;
-  --paper: #191d27;
-  --side: #141720;
-  --ink: #edf0f6;
-  --dim: #aab4c5;
-  --line: #313748;
-  --hover: #292f3d;
-  --selected: #2d3757;
-  --accent: #b8c7ff;
-  --wash: 42%;
-  --danger: #ff9c99;
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #191d27;
+    --side: #141720;
+    --ink: #edf0f6;
+    --dim: #aab4c5;
+    --line: #313748;
+    --hover: #292f3d;
+    --selected: #2d3757;
+    --accent: #b8c7ff;
+    --wash: 42%;
+    --danger: #ff9c99;
+  }
 }
 * {
   box-sizing: border-box;
@@ -126,15 +128,17 @@ button svg {
 .primary svg {
   color: inherit;
 }
-.dark .primary {
-  background: #c0ceff;
-  color: #172245;
-}
 .primary:hover {
   background: #405174;
 }
-.dark .primary:hover {
-  background: #d8e1ff;
+@media (prefers-color-scheme: dark) {
+  .primary {
+    background: #c0ceff;
+    color: #172245;
+  }
+  .primary:hover {
+    background: #d8e1ff;
+  }
 }
 .secondary {
   border: 1px solid var(--line);
