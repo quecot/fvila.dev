@@ -4,6 +4,7 @@ import { projects, experiments } from '../data/projects';
 import { portraitAlt, socialText } from '../data/sharing';
 import { productionOrigin } from '../data/publication';
 import Icon from './Icon.astro';
+import aichiMap from '../assets/link-cards/aichi.svg?url';
 import '../styles/base.css';
 import '../styles/header.css';
 import '../styles/link-cards.css';
@@ -122,8 +123,16 @@ const schema = {
           <img class="mark" src="/favicon.svg?v=2" width="40" height="40" alt="" />
         </a>
         <div class="location">
-          <span class="flag" aria-hidden="true"></span>
-          <span>{ui.place[lang]}</span>
+          <a class="place" href="https://www.google.com/maps/search/?api=1&query=Aichi%20Prefecture%2C%20Japan"
+            target="_blank" rel="noopener" aria-label={ui.placeMap[lang]}>
+            <span class="flag" aria-hidden="true"></span>
+            {ui.place[lang]}
+            <span class="link-card place-card" data-map={aichiMap} data-below aria-hidden="true">
+              <span class="osaka">{ui.osaka[lang]}</span>
+              <span class="tokyo">{ui.tokyo[lang]}</span>
+              <span class="aichi">{lang === 'ja' ? '愛知県' : 'Aichi'}</span>
+            </span>
+          </a>
           <time data-clock></time>
         </div>
         <nav class="navigation" aria-label={ui.nav[lang]}>

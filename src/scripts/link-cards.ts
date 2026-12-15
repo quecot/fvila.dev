@@ -53,17 +53,19 @@ function previewFor(link: HTMLAnchorElement) {
 const main = document.getElementById('main')!;
 const masthead = document.querySelector<HTMLElement>('.masthead')!;
 const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
-type Preview = { link: HTMLAnchorElement; image: HTMLImageElement };
+type Preview = { link: HTMLAnchorElement; image: HTMLImageElement; card: HTMLElement };
 let active: Preview | undefined;
 let timer = 0;
 
 function hide() {
   window.clearTimeout(timer);
-  active?.image.removeAttribute('data-open');
+  active?.card.removeAttribute('data-open');
   active = undefined;
 }
 
-function position({ link, image }: Preview) {
+function position({ link, image, card }: Preview) {
+  // The header map stays inside its anchor so the whole card is clickable.
+  if (card !== image) return link.getClientRects().length > 0;
   const bounds = main.getBoundingClientRect();
   const rect = link.getBoundingClientRect();
   const header = masthead.getBoundingClientRect().bottom + 8;
@@ -91,11 +93,13 @@ function position({ link, image }: Preview) {
 }
 
 for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="https://"]')) {
-  const src = previewFor(link);
+  const map = link.querySelector<HTMLElement>('[data-map]');
+  const src = map?.dataset.map ?? previewFor(link);
   if (!src) continue;
 
   const image = new Image();
-  image.className = 'link-card';
+  const card = map ?? image;
+  if (!map) image.className = 'link-card';
   image.alt = '';
   image.setAttribute('aria-hidden', 'true');
   image.draggable = false;
@@ -103,12 +107,12 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="https:
   const show = (delay: number) => {
     if (active?.link === link) return;
     hide();
-    const preview = { link, image };
+    const preview = { link, image, card };
     active = preview;
     timer = window.setTimeout(async () => {
       if (!image.src) {
         image.src = src;
-        document.body.append(image);
+        (map ?? document.body).append(image);
       }
       try { await image.decode(); } catch {
         if (active === preview) hide();
@@ -116,7 +120,7 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="https:
       }
       if (active !== preview) return;
       if (!position(preview)) return hide();
-      image.setAttribute('data-open', '');
+      card.setAttribute('data-open', '');
     }, delay);
   };
 
@@ -131,9 +135,10 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="https:
 }
 
 function reposition() {
-  if (active?.image.hasAttribute('data-open') && !position(active)) hide();
+  if (active?.card.hasAttribute('data-open') && !position(active)) hide();
 }
 window.addEventListener('scroll', reposition, { passive: true });
+document.getElementById('earlier-list')?.addEventListener('scroll', hide, { passive: true });
 window.addEventListener('resize', reposition);
 window.addEventListener('blur', hide);
 window.addEventListener('pagehide', hide);
