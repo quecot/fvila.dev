@@ -69,11 +69,21 @@ function position({ link, image, card }: Preview) {
     if (!link.getClientRects().length || !card.offsetHeight) return false;
     if (masthead.contains(link)) return true;
     const label = card.parentElement!.getBoundingClientRect();
+    const portrait = link.closest('.portrait')?.querySelector(':scope > img')?.getBoundingClientRect();
+    if (!portrait) return false;
     const header = masthead.getBoundingClientRect().bottom + 8;
-    const below = label.top - header < card.offsetHeight;
-    if (label.top < header || (below && label.bottom + card.offsetHeight > innerHeight)) return false;
+    if (label.top < header || label.top >= innerHeight) return false;
+
+    // Keep the map centered on the translation, with room inside the photo on both edges.
+    const inset = 12;
+    const center = label.left + label.width / 2;
+    const space = Math.min(center - portrait.left, portrait.right - center) - inset;
+    const bottom = portrait.bottom - inset;
+    card.style.setProperty('--map-limit', 2 * space + 'px');
+    card.style.setProperty('--map-gap', label.top - bottom + 'px');
+    const below = bottom - card.offsetHeight < header;
+    if (below && label.bottom + card.offsetHeight > innerHeight) return false;
     card.toggleAttribute('data-below', below);
-    card.style.left = Math.max(8 - label.left, (label.width - card.offsetWidth) / 2) + 'px';
     return true;
   }
   const bounds = main.getBoundingClientRect();

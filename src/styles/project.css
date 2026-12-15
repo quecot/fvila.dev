@@ -14,6 +14,7 @@
 .trail .icon, .next-project .icon { transition: transform 320ms var(--spring); }
 .trail > a:is(:hover, :focus-visible) .icon { transform: translateX(-18%); }
 .project-picker summary {
+  position: relative;
   display: flex;
   align-items: center;
   gap: .45em;
@@ -26,12 +27,19 @@
   -webkit-tap-highlight-color: transparent;
   transition: color 150ms ease;
 }
+/* Bridge the space between the counter and its menu for slow pointer movement. */
+.project-picker[open] summary::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 1em;
+}
 .project-picker summary::-webkit-details-marker { display: none; }
 .project-picker summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .project-picker summary .icon { transform: rotate(90deg); }
 .project-picker[open] summary .icon { transform: rotate(-90deg); }
 .project-picker[open] summary, .project-picker summary:is(:hover, :focus-visible) { color: var(--ink); }
-.picker-stack { display: flex; margin-right: .5em; }
+.picker-stack { display: flex; isolation: isolate; margin-right: .5em; }
 .picker-stack img {
   width: 2.1em;
   height: 1.6em;
@@ -41,8 +49,9 @@
   transition: transform 300ms var(--spring);
 }
 .picker-stack img + img { margin-left: -.9em; }
-.picker-stack img:first-child { transform: rotate(-8deg); }
-.picker-stack img:last-child { transform: rotate(8deg); }
+.picker-stack img:first-child { z-index: 1; transform: rotate(-8deg); }
+.picker-stack img:nth-child(2) { z-index: 2; }
+.picker-stack img:last-child { z-index: 3; transform: rotate(8deg); }
 .project-picker:is([open], :focus-within) .picker-stack img:first-child,
 .project-picker summary:hover img:first-child { transform: translateX(-.32em) rotate(-13deg); }
 .project-picker:is([open], :focus-within) .picker-stack img:nth-child(2),

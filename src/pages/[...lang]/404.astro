@@ -1,0 +1,63 @@
+---
+import Shell from '../../components/Shell.astro';
+import Icon from '../../components/Icon.astro';
+import { experiments, projects } from '../../data/projects';
+import { copy, home, languages, workPath, type Language } from '../../data/site';
+import '../../styles/missing.css';
+
+export function getStaticPaths() {
+  return languages.map(lang => ({ params: { lang: lang === 'en' ? undefined : lang }, props: { lang } }));
+}
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const message = copy('I can’t find that page.', 'No encuentro esa página.', 'ページが見つかりません。')[lang];
+const work = copy('View projects', 'Ver proyectos', '制作実績を見る')[lang];
+const surprise = copy('Surprise me', 'Sorpréndeme', 'おまかせ')[lang];
+const change = copy('Change expression', 'Cambiar de expresión', '表情を変える')[lang];
+const paths = [...projects, ...experiments].map(item => workPath(lang, item.slug));
+---
+<Shell lang={lang} title={'404 · ' + message + ' · Francesc Vila'} description={message}>
+  <section class="missing" aria-labelledby="missing-title">
+    <div class="missing-number">
+      <span aria-hidden="true">4</span>
+      <button class="zero" aria-label={change} disabled>
+        <svg viewBox="0 0 200 200" aria-hidden="true" fill="currentColor">
+          <circle cx="100" cy="100" r="100" fill="var(--accent)" />
+          <g class="face">
+            {[74, 126].map((x, i) => (
+              <g transform={'translate(' + x + ' 84)'}>
+                <g class:list={['eye', { right: i === 1 }]}>
+                  <ellipse rx="24" ry="31" fill="#fff" />
+                  <ellipse class="pupil" cx="0" cy="0" rx="11" ry="15" />
+                </g>
+              </g>
+            ))}
+            <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round">
+              <path class="lost" d="M82 148Q96 136 115 140" />
+              <path class="happy" d="M69 132C77 156 117 163 133 130" />
+              <path class="wink" d="M108 88Q126 71 144 88M84 143Q104 151 119 134" />
+            </g>
+            <ellipse class="surprised" cx="100" cy="145" rx="13" ry="17" />
+          </g>
+        </svg>
+      </button>
+      <span aria-hidden="true">4</span>
+    </div>
+    <h1 id="missing-title"><span class="sr-only">404. </span>{message}</h1>
+    <div class="missing-actions">
+      <a href={home(lang) + '#work'}><Icon name="previous" />{work}</a>
+      <a data-surprise={paths.join(' ')} href={paths[0]}>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2" />
+          <circle cx="7.7" cy="7.7" r="1.55" fill="currentColor" />
+          <circle cx="12" cy="12" r="1.8" fill="var(--accent)" />
+          <circle cx="16.3" cy="16.3" r="1.55" fill="currentColor" />
+        </svg>
+        {surprise}
+      </a>
+    </div>
+  </section>
+  <script>
+    import '../../scripts/missing';
+  </script>
+</Shell>

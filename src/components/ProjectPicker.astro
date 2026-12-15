@@ -35,16 +35,53 @@ const previews = [...group.slice(index + 1), ...group.slice(0, index)].slice(0, 
 <script>
   const picker = document.querySelector<HTMLDetailsElement>('.project-picker')!;
   const summary = picker.querySelector('summary')!;
-  const closeOutside = (event: Event) => {
-    if (picker.open && event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
-  };
+  const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  let timer = 0;
+  let openedByHover = false;
+
+  function close() {
+    window.clearTimeout(timer);
+    openedByHover = false;
+    picker.open = false;
+  }
+
+  picker.addEventListener('pointerenter', event => {
+    if (!hover.matches || event.pointerType === 'touch' || event.buttons) return;
+    window.clearTimeout(timer);
+    if (picker.open) return;
+    timer = window.setTimeout(() => {
+      openedByHover = true;
+      picker.open = true;
+    }, 90);
+  });
+  picker.addEventListener('pointerleave', () => {
+    window.clearTimeout(timer);
+    if (openedByHover) timer = window.setTimeout(close, 180);
+  });
+
+  // A click during the hover preview pins it instead of immediately closing it.
+  summary.addEventListener('pointerdown', () => window.clearTimeout(timer));
+  summary.addEventListener('click', event => {
+    window.clearTimeout(timer);
+    if (openedByHover && event.detail > 0) event.preventDefault();
+    openedByHover = false;
+  });
+
+  function closeOutside(event: Event) {
+    if (event.target instanceof Node && !picker.contains(event.target)) close();
+  }
   document.addEventListener('pointerdown', closeOutside);
   document.addEventListener('focusin', closeOutside);
-  document.addEventListener('keydown', event => {
-    if (picker.open && event.key === 'Escape') {
-      picker.open = false;
-      summary.focus({ preventScroll: true });
-    }
+  picker.addEventListener('focusin', event => {
+    if (event.target === summary) return;
+    window.clearTimeout(timer);
+    openedByHover = false;
   });
-  window.addEventListener('pagehide', () => { picker.open = false; });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const restoreFocus = picker.open && picker.contains(document.activeElement);
+    close();
+    if (restoreFocus) summary.focus({ preventScroll: true });
+  });
+  window.addEventListener('pagehide', close);
 </script>

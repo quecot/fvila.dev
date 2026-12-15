@@ -3,6 +3,7 @@ import { copy, phrasedCopy } from './site';
 
 export const nicolau: Project = {
   slug: 'nicolau-alvarez',
+  lastmod: '2026-12-14',
   name: 'Nicolau Alvarez',
   year: 2025,
   category: copy('Film & photography', 'Cine y fotografía', '映像と写真'),

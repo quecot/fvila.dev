@@ -187,9 +187,6 @@ footer, .about, .experiments {
 .bottom nav { display: flex; flex-wrap: wrap; gap: 2em; }
 .bottom small { font-size: 1em; color: var(--muted); font-weight: 400; }
 .bottom a[href='#top']:is(:hover, :focus-visible) .icon { transform: translateY(-14%); }
-.missing { padding: 8vw 0; }
-.missing h1 { font-size: 9rem; letter-spacing: -0.08em; line-height: 1; }
-.missing a { display: inline-flex; gap: 0.4em; align-items: center; margin: 2rem 1rem 0 0; }
 
 @media (max-width: 820px) {
   .bottom { flex-wrap: wrap; }

@@ -3,6 +3,7 @@ import { copy, phrasedCopy } from './site';
 
 export const amari: Project = {
   slug: 'amari-kogyo',
+  lastmod: '2026-12-14',
   name: 'Amari Kogyo',
   year: 2026,
   category: copy('Industrial website', 'Web industrial', '設備保全会社のサイト'),

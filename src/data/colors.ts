@@ -3,6 +3,7 @@ import { copy, phrasedCopy } from './site';
 
 export const colors: Project = {
   slug: 'colors-co',
+  lastmod: '2026-12-14',
   name: 'Colors & Co',
   year: 2026,
   category: copy('Online print shop', 'Tienda de láminas', 'アートプリント販売'),

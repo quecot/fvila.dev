@@ -32,9 +32,9 @@
 /* Keep the hover target continuous between the place name and the map. */
 .place-card {
   --pivot: 50%;
-  --map-width: min(152px, calc((100dvh - 90px) * 520 / 448));
+  --map-width: min(152px, var(--map-limit, 152px), calc((100dvh - 90px) * 520 / 448));
   position: absolute;
-  bottom: 100%;
+  bottom: calc(100% + var(--map-gap, 0px));
   left: calc(50% - var(--map-width) / 2);
   width: var(--map-width);
   aspect-ratio: 520 / 448;
@@ -42,7 +42,15 @@
   overflow: hidden;
 }
 .place-card[data-below] { top: 100%; bottom: auto; }
-.portrait .place-card { z-index: 10; }
+.portrait .place-card { z-index: 10; overflow: visible; }
+.portrait .place-card img { border-radius: inherit; }
+/* Keep the gap clickable on the way from the caption to the map. */
+.portrait .place-card:not([data-below])::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: var(--map-gap);
+}
 .place-card[data-open] { pointer-events: auto; }
 .place-card img { width: 100%; }
 @media (max-height: 220px) {

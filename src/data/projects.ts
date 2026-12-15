@@ -21,6 +21,8 @@ export interface Project {
   slug: string;
   name: string;
   year: number;
+  // Update only when this case study's content or links change.
+  lastmod: `${number}-${number}-${number}`;
   category: Copy;
   alt: Copy;
   focus: string;
@@ -56,6 +58,7 @@ const builtAtStudio = phrasedCopy(
 export const projects: Project[] = [
   {
     slug: 'vila-subias',
+    lastmod: '2026-12-14',
     name: 'Vila Subias',
     year: 2026,
     category: copy('Studio website & CMS', 'Web y CMS del estudio', 'スタジオサイトとCMS'),
@@ -113,6 +116,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'salmon-visuals',
+    lastmod: '2026-12-14',
     name: 'Salmon Visuals',
     year: 2026,
     category: copy('Film portfolio', 'Portfolio audiovisual', '映像ポートフォリオ'),
@@ -178,6 +182,7 @@ export const projects: Project[] = [
   adria,
   {
     slug: 'viernes-studio',
+    lastmod: '2026-12-14',
     name: 'Viernes Studio',
     year: 2026,
     category: copy('Industrial design website', 'Web de diseño industrial', '工業デザインのサイト'),
@@ -236,6 +241,7 @@ export const projects: Project[] = [
   amari,
   {
     slug: 'blaze',
+    lastmod: '2026-12-14',
     name: 'BLAZE Prodstuff',
     year: 2026,
     category: copy('Events website', 'Web de eventos', 'イベント会社のサイト'),
@@ -300,6 +306,7 @@ export const projects: Project[] = [
 export const experiments: Project[] = [
   {
     slug: 'hook',
+    lastmod: '2026-12-14',
     name: 'HOOK!',
     year: 2026,
     category: copy('Arcade simulator', 'Simulador de recreativa', 'クレーンゲームシミュレーター'),
@@ -367,6 +374,7 @@ export const experiments: Project[] = [
   },
   {
     slug: 'sunshine-kart',
+    lastmod: '2026-12-14',
     name: 'Sunshine Kart',
     year: 2026,
     category: copy('3D racing game', 'Juego de carreras 3D', '3Dレースゲーム'),
@@ -438,6 +446,7 @@ export const experiments: Project[] = [
   },
   {
     slug: 'fuji-torii-shrine',
+    lastmod: '2026-12-15',
     name: 'Fuji Torii Shrine',
     year: 2026,
     category: copy('3D simulation game', 'Juego de simulación 3D', '3Dシミュレーション'),
@@ -497,6 +506,7 @@ export const experiments: Project[] = [
   },
   {
     slug: 'magaruneko',
+    lastmod: '2026-12-14',
     name: 'Magaruneko',
     year: 2026,
     category: copy('Arcade game', 'Juego arcade', 'アーケードゲーム'),

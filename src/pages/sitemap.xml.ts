@@ -2,6 +2,9 @@ import type { APIRoute } from 'astro';
 import { projects, experiments } from '../data/projects';
 import { home, languages, workPath, type Language } from '../data/site';
 
+// The homepage has its own editorial date, independent of deployments.
+const homeLastmod = '2026-12-15';
+
 export const GET: APIRoute = ({ site, url }) => {
   const entries = [undefined, ...projects, ...experiments].flatMap(project => {
     const at = (lang: Language) =>
@@ -12,6 +15,7 @@ export const GET: APIRoute = ({ site, url }) => {
     return languages.map(lang => [
       '  <url>',
       `    <loc>${at(lang)}</loc>`,
+      `    <lastmod>${project?.lastmod ?? homeLastmod}</lastmod>`,
       ...alternates,
       '  </url>',
     ].join('\n'));
