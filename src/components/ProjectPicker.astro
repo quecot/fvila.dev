@@ -63,12 +63,18 @@ const previews = [...group.slice(index + 1), ...group.slice(0, index)].slice(0, 
   summary.addEventListener('pointerdown', () => window.clearTimeout(timer));
   summary.addEventListener('click', event => {
     window.clearTimeout(timer);
-    if (openedByHover && event.detail > 0) event.preventDefault();
+    if (event.detail > 0 && picker.open) {
+      if (openedByHover) event.preventDefault();
+      else summary.blur();
+    }
     openedByHover = false;
   });
 
   function closeOutside(event: Event) {
-    if (event.target instanceof Node && !picker.contains(event.target)) close();
+    if (event.target instanceof Node && !picker.contains(event.target)) {
+      if (picker.open && event.type === 'pointerdown') summary.blur();
+      close();
+    }
   }
   document.addEventListener('pointerdown', closeOutside);
   document.addEventListener('focusin', closeOutside);
