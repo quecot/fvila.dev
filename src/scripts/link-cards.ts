@@ -2,6 +2,8 @@ import graph from '../../apps/graph/public/og.png?url';
 import minqda from '../../apps/minqda/public/og.png?url';
 import emociones from '../../apps/emociones-tac/public/cover.png?url';
 import sudoku from '../../apps/sudoku/public/cover.png?url';
+import snake from '../../apps/snake/public/cover.png?url';
+import { snakePreview, snakeSite } from '../data/earlier';
 import cv from '../assets/link-cards/cv.png?url';
 import studio from '../assets/link-cards/vila-subias.png?url';
 
@@ -17,6 +19,8 @@ const covers = new Map([
   ['minqda.fvila.dev/', minqda],
   ['emociones-tac.francescvilasubias.workers.dev/', emociones],
   ['sudoku.fvila.dev/', sudoku],
+  [new URL(snakeSite).host + '/', snake],
+  [new URL(snakePreview).host + '/', snake],
   ['cv.fvila.dev/', cv],
   ['salmonvisuals.com/', cover('salmon-visuals')],
   ['colorsandco.es/', cover('colors-co')],

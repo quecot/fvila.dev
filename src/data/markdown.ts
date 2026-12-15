@@ -1,5 +1,5 @@
 import { biography, experimentIntro } from './bio';
-import { earlier, earlierTitle } from './earlier';
+import { earlier, earlierLink, earlierTitle } from './earlier';
 import { experiments, projects, seriesLabel, youtubeLinks, type Project } from './projects';
 import { cv, home, languageNames, languages, mail, social, ui, workPath, type Language } from './site';
 
@@ -61,7 +61,7 @@ function portfolio(site: URL, lang: Language) {
   return [
     '> ' + ui.intro[lang], '## ' + ui.about[lang], ...paragraphs, ...listings(site, lang, false),
     '## ' + earlierTitle[lang],
-    earlier.map(p => '- **' + link(p.name, p.href) + '**  \n  ' + p.description[lang]).join('\n'),
+    earlier.map(p => '- **' + link(p.name, earlierLink(p.href, site)) + '**  \n  ' + p.description[lang]).join('\n'),
   ];
 }
 
