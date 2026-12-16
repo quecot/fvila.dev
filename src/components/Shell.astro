@@ -120,7 +120,10 @@ const schema = {
     <div class="wrap">
       <header class="masthead">
         <a class="brand" href={onHome ? '#top' : start} aria-label={brandLabel}>
-          <img class="mark" src="/favicon.svg?v=2" width="40" height="40" alt="" />
+          <svg class="mark" viewBox="14 12 38 40" width="38" height="40" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M14 52V12H52C52 18 48 22 42 22H26V29H44C44 35 40 39 34 39H26V52Z" />
+            <circle fill="var(--accent)" cx="44" cy="46" r="6" />
+          </svg>
         </a>
         <div class="location">
           <Place lang={lang} />

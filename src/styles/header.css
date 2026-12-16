@@ -68,7 +68,11 @@
   border-radius: 4px;
 }
 .brand { min-width: 44px; margin-right: clamp(27px, 3.25vw, 76px); }
-.mark { width: clamp(36px, 2.8vw, 44px); transition: transform 350ms var(--ease); }
+.mark {
+  width: clamp(26px, 2vw, 32px);
+  height: auto;
+  transition: transform 350ms var(--ease);
+}
 .brand:active .mark { transform: scale(.92); transition-duration: 85ms; }
 .location { display: flex; align-items: center; gap: 0.65em; font-weight: 400; }
 .place { display: inline-flex; align-items: center; gap: inherit; min-height: 44px; transition: color 150ms ease; }
@@ -129,11 +133,11 @@
   :root { --rail: 56px; --fade-height: 44px; --fade-tail: 26px; }
   .masthead { top: -8px; padding-block: 14px 6px; font-size: 16px; }
   .location { display: none; }
-  .mark { width: 34px; }
+  .mark { width: 24px; }
 }
 @media (max-width: 700px) {
   .masthead { justify-content: space-between; }
-  .brand { margin: 0 0 0 -5px; justify-content: center; }
+  .brand { margin: 0 5px 0 -10px; justify-content: center; }
   .navigation { margin: 0; gap: clamp(15px, 4.6vw, 32px); }
   .navigation a[aria-current]::before {
     width: 5px;
@@ -201,8 +205,8 @@
 @media (max-width: 374px) {
   .navigation { font-size: 15px; gap: clamp(13px, calc(15vw - 38px), 17px); }
   .navigation a[aria-current]::before { right: calc(100% + 4px); }
-  .mark { width: 32px; }
-  .brand { margin-left: -6px; }
+  .mark { width: 22px; }
+  .brand { margin-left: -11px; }
   .language-compact { margin-right: -7px; }
 }
 @media (max-width: 340px) {
@@ -211,7 +215,7 @@
 @media (max-height: 460px) {
   :root { --rail: 48px; --fade-height: 30px; --fade-tail: 15px; }
   .masthead { top: -6px; padding-block: 8px 2px; }
-  .mark { width: 31px; }
+  .mark { width: 22px; }
   .masthead :is(a, summary):focus-visible { outline-offset: 0; }
   #lang-list { max-height: calc(100dvh - 60px); overflow: auto; }
 }
