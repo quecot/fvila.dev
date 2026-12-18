@@ -10,9 +10,9 @@ export const lead: Record<Language, string[]> = {
 
 const channel = { label: 'フラン太郎', href: youtube };
 export const experimentIntro: Record<Language, Paragraph> = {
-  en: ['I make browser games with AI agents and document the process in Japanese on my YouTube channel, ', channel, '.'],
-  es: ['Estoy creando juegos de navegador con agentes de IA. En mi canal de YouTube, ', channel, ', cuento en japonés cómo los hago.'],
-  ja: ['最近は', 'AIエージェントと', '一緒に', 'ブラウザゲームを', '作っています。', '制作の様子は', 'YouTubeチャンネル', '「', channel, '」で', '紹介しています。'],
+  en: ['I build small apps and browser games with AI agents. I document the games in Japanese on my YouTube channel, ', channel, '.'],
+  es: ['Hago pequeñas aplicaciones y juegos de navegador con agentes de IA. En mi canal de YouTube, ', channel, ', cuento en japonés cómo hago los juegos.'],
+  ja: ['最近は', 'AIエージェントと', '一緒に', '小さなアプリや', 'ブラウザゲームを', '作っています。', 'ゲームの制作過程は', 'YouTubeチャンネル', '「', channel, '」で', '紹介しています。'],
 };
 
 export const biography: Record<Language, Paragraph[]> = {

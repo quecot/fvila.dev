@@ -423,7 +423,7 @@
 }
 .experiments ol {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1.6rem var(--gap);
 }
 .experiment-link { display: block; }
@@ -457,6 +457,7 @@
 }
 @media (max-width: 820px) {
   .experiments ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .experiments li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
   .intro { margin: 50px 0 44px; flex-direction: column; align-items: start; gap: 18px; }
   .intro h1 { font-size: 13vw; }
   .intro p { width: 100%; max-width: 25em; font-size: 20px; margin: 0; }

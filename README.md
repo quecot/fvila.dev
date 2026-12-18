@@ -22,7 +22,7 @@ En la lista y en los experimentos, el avance se activa al pasar el cursor o enfo
 
 Los avances empiezan con un primer plano y después muestran la web completa. Al cambiar el montaje, ajusta el segundo de transición de cada proyecto en `revealAt` de `src/scripts/previews.ts`. El campo opcional `mobile` añade una captura de móvil junto a la de escritorio en la ficha.
 
-En las fichas los vídeos empiezan en silencio al entrar en pantalla y se pausan al salir. Con la reducción de movimiento activada se conserva la portada estática y los vídeos se reproducen a petición. La galería y las fichas comparten `Player.astro`. Con el foco en el reproductor, K alterna reproducción y pausa, F cambia a pantalla completa y las flechas horizontales mueven el vídeo un segundo.
+En las fichas los vídeos empiezan en silencio al entrar en pantalla y se pausan al salir. Con la reducción de movimiento activada se conserva la portada estática y los vídeos se reproducen a petición. La galería y las fichas comparten `Player.astro`. Con el foco en el reproductor, K alterna reproducción y pausa, F cambia a pantalla completa y las flechas horizontales mueven el vídeo un segundo. Si la ficha tiene banda sonora, como Yomi, `hasAudio: true` habilita el botón de sonido y el atajo M. Los avances de las miniaturas siguen siendo mudos.
 
 El avance de Vila Subias muestra los cuatro proyectos en movimiento y el mosaico. En la ficha, el vídeo completo incluye también el cambio al modo oscuro.
 

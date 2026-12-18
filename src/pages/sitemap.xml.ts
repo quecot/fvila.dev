@@ -3,7 +3,7 @@ import { projects, experiments } from '../data/projects';
 import { home, languages, workPath, type Language } from '../data/site';
 
 // The homepage has its own editorial date, independent of deployments.
-const homeLastmod = '2026-12-15';
+const homeLastmod = '2026-12-18';
 
 export const GET: APIRoute = ({ site, url }) => {
   const entries = [undefined, ...projects, ...experiments].flatMap(project => {

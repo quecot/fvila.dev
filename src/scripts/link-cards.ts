@@ -35,6 +35,7 @@ const covers = new Map([
   ['magaruneko.pages.dev/', cover('magaruneko')],
   ['www.youtube.com/channel/UCHgjbN8DD3U5-UGW6RLG8sQ', cover('youtube')],
   ['github.com/quecot/', cover('github')],
+  ['github.com/quecot/yomi', '/og/20261214/yomi.jpg'],
   // Use portfolio artwork when the destination has no usable public image.
   ['adriaruval.xyz/', '/og/20261214/adria-ruval.jpg'],
   ['labs.google.com/pillowfort/title/23bd1c5f-ac7d-462e-b7c9-d6492247c263', '/og/20261214/fuji-torii-shrine.jpg'],

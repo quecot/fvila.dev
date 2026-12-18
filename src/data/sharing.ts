@@ -48,6 +48,11 @@ export const socialText: Record<string, Copy> = {
     'Un archivo que reúne las fotos y los vídeos de Nicolau Alvarez para marcas de moda en una misma pantalla.',
     'Nicolau Alvarezがファッションブランドのために撮った写真と映像を、一つの画面で見られるアーカイブです。',
   ),
+  'yomi': copy(
+    'Sing along on Spotify with furigana above the kanji and a little train that follows the seasons in the lyrics.',
+    'Sigue las canciones de Spotify con la pronunciación sobre cada kanji y un tren que cambia de paisaje al ritmo de la letra.',
+    'Spotifyで聴いている曲の歌詞にふりがなを付けるアプリ。歌詞に合わせて、電車が走る景色の季節も変わります。',
+  ),
   'hook': copy(
     'A claw machine simulator where you can rewind a miss, change one move and compare the two attempts.',
     'Un simulador de máquinas de gancho donde puedes volver atrás, cambiar un movimiento y comparar los dos intentos.',

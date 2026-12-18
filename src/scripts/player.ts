@@ -1,4 +1,4 @@
-// All portfolio clips are silent. Playback alone never reveals the controls.
+// All clips start muted. Playback alone never reveals the controls.
 type InlineVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
 export function clock(seconds: number) {
@@ -10,6 +10,7 @@ export function mountPlayer(root: HTMLElement) {
   const video = root.querySelector<InlineVideo>('video')!;
   const bar = root.querySelector<HTMLElement>('.transport')!;
   const play = bar.querySelector<HTMLButtonElement>('.transport-play')!;
+  const sound = bar.querySelector<HTMLButtonElement>('.transport-sound');
   const size = bar.querySelector<HTMLButtonElement>('.transport-size')!;
   const seek = bar.querySelector<HTMLInputElement>('input')!;
   const line = bar.querySelector<HTMLElement>('.timeline')!;
@@ -151,6 +152,15 @@ export function mountPlayer(root: HTMLElement) {
     toggle();
   });
   play.addEventListener('click', toggle);
+  if (sound) {
+    const syncSound = () => {
+      sound.toggleAttribute('data-muted', video.muted);
+      updateLabel(sound, video.muted ? sound.dataset.unmute! : sound.dataset.mute!);
+    };
+    sound.addEventListener('click', () => { video.muted = !video.muted; });
+    video.addEventListener('volumechange', syncSound);
+    syncSound();
+  }
   size.hidden = !document.fullscreenEnabled && !video.webkitEnterFullscreen;
   size.addEventListener('click', expand);
   document.addEventListener('fullscreenchange', fullscreen);
@@ -195,6 +205,7 @@ export function mountPlayer(root: HTMLElement) {
     if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
     reveal();
     if (event.key.toLowerCase() === 'f') void expand();
+    else if (event.key.toLowerCase() === 'm' && sound) sound.click();
     else if (event.key.toLowerCase() === 'k' || (event.key === ' ' && event.target === seek)) toggle();
     else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       if (!seek.disabled)

@@ -88,6 +88,8 @@
 .player .transport-play .icon { fill: currentColor; width: 16px; height: 16px; }
 .player[data-playing] .icon-play,
 .player:not([data-playing]) .icon-pause,
+.transport-sound[data-muted] .icon-soundOn,
+.transport-sound:not([data-muted]) .icon-soundOff,
 .player[data-full] .icon-expand,
 .player:not([data-full]) .icon-collapse { display: none; }
 .player[data-idle] .transport:not(:has(:focus-visible)) {

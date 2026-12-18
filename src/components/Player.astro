@@ -3,8 +3,8 @@ import Icon from './Icon.astro';
 import { ui, type Language } from '../data/site';
 import '../styles/player.css';
 
-interface Props { lang: Language; src?: string; poster?: string; caption?: string }
-const { lang, src, poster, caption } = Astro.props;
+interface Props { lang: Language; src?: string; poster?: string; caption?: string; hasAudio?: boolean }
+const { lang, src, poster, caption, hasAudio } = Astro.props;
 ---
 <div class="player" data-player data-idle role="group" aria-label={caption} aria-labelledby={!src ? 'clip-title' : undefined}>
   <video muted playsinline controls loop preload="none" src={src} poster={poster}
@@ -35,6 +35,12 @@ const { lang, src, poster, caption } = Astro.props;
       <span class="scrub-time" aria-hidden="true"></span>
     </div>
     <span class="duration" aria-hidden="true">–:––</span>
+    {hasAudio && (
+      <button type="button" class="transport-sound" aria-label={ui.unmute[lang]} aria-keyshortcuts="M"
+        data-muted data-mute={ui.mute[lang]} data-unmute={ui.unmute[lang]}>
+        <Icon name="soundOff" /><Icon name="soundOn" />
+      </button>
+    )}
     <button type="button" class="transport-size" aria-label={ui.fullscreen[lang]}
       data-enter={ui.fullscreen[lang]} data-exit={ui.exitFullscreen[lang]}>
       <Icon name="expand" /><Icon name="collapse" />

@@ -65,6 +65,8 @@ export const ui = {
   videoError: copy('Couldn’t load the video.', 'No se pudo cargar el vídeo.', '動画を読み込めませんでした。'),
   retryVideo: copy('Retry', 'Reintentar', '再試行'),
   pause: copy('Pause video', 'Pausar vídeo', '動画を一時停止'),
+  unmute: copy('Turn sound on', 'Activar sonido', '音声をオンにする'),
+  mute: copy('Mute', 'Silenciar', 'ミュートする'),
   seek: copy('Seek', 'Posición del vídeo', '再生位置'),
   fullscreen: copy('Full screen', 'Pantalla completa', '全画面表示'),
   exitFullscreen: copy('Exit full screen', 'Salir de pantalla completa', '全画面表示を終了'),

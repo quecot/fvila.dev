@@ -3,6 +3,7 @@ import { adria } from './adria';
 import { amari } from './amari';
 import { colors } from './colors';
 import { nicolau } from './nicolau';
+import { yomi } from './yomi';
 
 interface Action {
   label: Copy;
@@ -13,6 +14,7 @@ interface Figure {
   src: string;
   caption: Copy;
   video?: string;
+  hasAudio?: boolean;
   duration?: string;
   mobile?: { src: string; alt: Copy };
 }
@@ -306,6 +308,7 @@ export const projects: Project[] = [
 ];
 
 export const experiments: Project[] = [
+  yomi,
   {
     slug: 'hook',
     lastmod: '2026-12-14',
