@@ -3,6 +3,7 @@ import { experiments } from '../data/projects';
 import { ui, workPath, type Language } from '../data/site';
 import { experimentIntro } from '../data/bio';
 import Icon from './Icon.astro';
+import ProjectPreview from './ProjectPreview.astro';
 interface Props { lang: Language }
 const { lang } = Astro.props;
 ---
@@ -22,10 +23,7 @@ const { lang } = Astro.props;
         <a class="experiment-link" href={workPath(lang, slug)} data-experiment={slug}>
           <div class="art">
             <img src={'/work/' + slug + '.webp'} loading="lazy" alt="" style={'object-position:' + focus} />
-            {main.video && (
-              <video class="preview" data-preview={'/clips/' + main.video + '-gallery.mp4'}
-                muted loop playsinline preload="none" aria-hidden="true" style={'object-position:' + focus}></video>
-            )}
+            {main.video && <ProjectPreview {slug} {focus} />}
           </div>
           <h3>{name}<Icon name="next" /></h3>
         </a>

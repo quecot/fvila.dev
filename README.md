@@ -16,7 +16,9 @@ Al entrar desde fuera por `/` o `/work/<slug>/`, el Worker usa el idioma elegido
 
 En `src/data/projects.ts`, `projects` ordena los ocho trabajos de la galería y `experiments` las pruebas personales que aparecen después de la biografía. Cada grupo tiene su propio orden de navegación. Los cuatro proyectos de la web anterior se conservan en `src/data/earlier.ts`, bajo el ancla original `#projects`. Las traducciones generales, el contacto y la dirección del CV están en `src/data/site.ts`. La biografía de `src/data/bio.ts` se comparte entre el HTML, el Markdown y el buscador.
 
-Cada proyecto usa una portada `public/work/<slug>.webp` y una miniatura `<slug>-thumb.webp`. El campo `focus` fija el encuadre en pantallas estrechas. Si el proyecto destacado tiene un vídeo principal, añade también un avance mudo en `public/clips/<video>-gallery.mp4`. La galería reproduce en bucle solo el avance seleccionado mientras está visible. El botón de pausa mantiene la preferencia al cambiar de proyecto. El botón con la duración abre el vídeo completo.
+Cada proyecto usa una portada `public/work/<slug>.webp` y una miniatura `<slug>-thumb.webp`. El campo `focus` fija el encuadre en pantallas estrechas. Si un proyecto o experimento tiene vídeo principal, añade un avance mudo en `public/clips/<slug>-gallery.mp4`. La compilación comprueba que existe. Puedes cambiar el vídeo de la ficha sin renombrar el avance.
+
+La galería reproduce en bucle solo el avance seleccionado mientras está visible. El botón de pausa mantiene la preferencia al cambiar de proyecto. El botón con la duración abre el vídeo completo.
 
 En la cuadrícula, los avances se reproducen en silencio cuando se ve al menos el 20 % de cada portada, también en móvil. Se pausan al salir de pantalla o al ocultar la pestaña. Con el ahorro de datos activo, la cuadrícula conserva las fotos.
 

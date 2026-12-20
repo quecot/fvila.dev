@@ -1,0 +1,11 @@
+---
+import { existsSync } from 'node:fs';
+
+interface Props { slug: string; focus?: string }
+const { slug, focus } = Astro.props;
+// The homepage clip belongs to the project, even if its main film changes.
+const clip = '/clips/' + slug + '-gallery.mp4';
+if (!existsSync('public' + clip)) throw new Error('Missing homepage preview: public' + clip);
+---
+<video class="preview" data-preview={clip} muted loop playsinline preload="none" aria-hidden="true"
+  style={focus ? 'object-position:' + focus : undefined}></video>

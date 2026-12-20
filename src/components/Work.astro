@@ -5,6 +5,7 @@ import { ui, ordinal, workPath, type Language } from '../data/site';
 import Icon from './Icon.astro';
 import CaseText from './CaseText.astro';
 import Player from './Player.astro';
+import ProjectPreview from './ProjectPreview.astro';
 interface Props { lang: Language; }
 const { lang } = Astro.props;
 const modes = ['gallery', 'grid', 'list'] as const;
@@ -44,10 +45,7 @@ const playLabel = (name: string) => ({
                 loading={index < 2 ? 'eager' : 'lazy'}
                 decoding={index === 0 ? 'sync' : 'async'}
               />
-              {main.video && (
-                <video class="preview" data-preview={'/clips/' + main.video + '-gallery.mp4'}
-                  muted loop playsinline preload="none" aria-hidden="true"></video>
-              )}
+              {main.video && <ProjectPreview {slug} />}
             </div>
             <span class="number">{ordinal(index + 1)}</span>
             <h3>{name}<Icon name="next" /></h3>
