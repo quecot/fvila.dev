@@ -64,6 +64,14 @@ const back = home(lang) + (isExperiment ? '#experiments' : '?show=' + project.sl
       </div>
       <aside><h2>{ui.credits[lang]}</h2><p><CaseText lang={lang} value={project.credits} /></p></aside>
     </div>
+    {project.spreads?.map(({ figures, after }) => (
+      <>
+        <div class:list={['case-spread', { triptych: figures.length === 3 }]}>
+          {figures.map(figure => <Media {figure} {lang} />)}
+        </div>
+        <p class="case-copy case-interlude"><CaseText lang={lang} value={after} /></p>
+      </>
+    ))}
     {project.extra && <Media figure={project.extra} lang={lang} />}
   </article>
   <a class="next-project" href={workPath(lang, next.slug)}>

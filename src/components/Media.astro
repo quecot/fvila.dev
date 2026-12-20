@@ -5,7 +5,7 @@ import { mediaSize } from '../data/media-size';
 import CaseText from './CaseText.astro';
 import Player from './Player.astro';
 interface Props { figure: Project['main']; lang: Language; eager?: boolean }
-const { figure: { src, video, caption, mobile, hasAudio }, lang, eager } = Astro.props;
+const { figure: { src, video, caption, alt, mobile, hasAudio }, lang, eager } = Astro.props;
 const poster = '/work/' + src + '.webp';
 const size = await mediaSize(src);
 const phoneSize = mobile ? await mediaSize(mobile.src) : undefined;
@@ -15,7 +15,7 @@ const phoneSize = mobile ? await mediaSize(mobile.src) : undefined;
     {video ? (
       <Player lang={lang} poster={poster} caption={caption[lang]} src={'/clips/' + video + '.mp4'} {hasAudio} />
     ) : (
-      <img src={poster} {...size} alt={caption[lang]} loading={eager ? 'eager' : 'lazy'} />
+      <img src={poster} {...size} alt={(alt ?? caption)[lang]} loading={eager ? 'eager' : 'lazy'} />
     )}
   </div>
   {mobile && <img class="phone-view" src={'/work/' + mobile.src + '.webp'} {...phoneSize} alt={mobile.alt[lang]} loading="lazy" />}

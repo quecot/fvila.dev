@@ -89,6 +89,7 @@ function caseStudy(site: URL, lang: Language, project: Project) {
     links.join(' · '),
     figure(project.main),
     project.story[lang],
+    ...(project.spreads?.flatMap(({ figures, after }) => [...figures.map(figure), after[lang]]) ?? []),
     project.extra && figure(project.extra),
     '## ' + ui.credits[lang],
     project.credits[lang],

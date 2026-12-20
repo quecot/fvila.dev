@@ -13,6 +13,7 @@ interface Action {
 interface Figure {
   src: string;
   caption: Copy;
+  alt?: Copy;
   video?: string;
   hasAudio?: boolean;
   duration?: string;
@@ -34,6 +35,11 @@ export interface Project {
   actions: Action[];
   youtube?: string[];
   main: Figure;
+  // A pair, or a portrait clip between two landscape details in reading order.
+  spreads?: {
+    figures: [Figure, Figure] | [Figure, Figure, Figure];
+    after: Copy;
+  }[];
   extra?: Figure;
 }
 
