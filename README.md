@@ -2,6 +2,8 @@
 
 Portfolio estático en Astro y TypeScript. La portada está en inglés en `/`, en español en `/es/` y en japonés en `/ja/`. Las fichas comparten el mismo identificador en los tres idiomas.
 
+Al entrar desde fuera por `/` o `/work/<slug>/`, el Worker usa el idioma elegido en el selector y, si no hay una preferencia guardada, el del navegador. El catalán lleva a la versión en español. Si ningún idioma coincide, se muestra la página en inglés. Los enlaces internos, las rutas con `/es/` o `/ja/` y las peticiones de Markdown conservan su idioma. El Worker obtiene las rutas de `languages`, `projects` y `experiments`, así que las nuevas fichas se incluyen automáticamente.
+
 ## Desarrollo
 
 - `bun install --frozen-lockfile` instala las dependencias.

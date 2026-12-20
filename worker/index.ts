@@ -1,4 +1,4 @@
-import { servePage } from './pages';
+import { pageRoute, servePage } from './pages';
 import { search } from './search';
 import { productionOrigin } from '../src/data/publication';
 
@@ -10,18 +10,15 @@ export default {
       return Response.redirect(productionOrigin + url.pathname + url.search, 308);
     }
     // Keep existing links to both the case study and its Markdown version.
-    const kart = url.pathname.match(/^(\/(?:(?:es|ja)\/)?work\/)sunset-kart(?:\/(?:index\.(md|html))?)?$/);
-    if (kart) {
+    const kart = url.pathname.match(/^(\/(?:[^/]+\/)?work\/)sunset-kart(?:\/(?:index\.(md|html))?)?$/);
+    if (kart && pageRoute(kart[1] + 'sunshine-kart/')) {
       url.pathname = kart[1] + 'sunshine-kart/' + (kart[2] === 'md' ? 'index.md' : '');
       return Response.redirect(url.href, 308);
     }
     if (url.pathname === '/.well-known/search') return search(request);
-    if (
-      (request.method === 'GET' || request.method === 'HEAD') &&
-      (url.pathname === '/en' || url.pathname === '/en/' ||
-        /^\/(?:(?:es|ja)\/)?(?:work\/[a-z0-9-]+\/)?(?:index\.md)?$/.test(url.pathname))
-    ) {
-      return servePage(request, env.ASSETS, url);
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const route = pageRoute(url.pathname);
+      if (route) return servePage(request, env.ASSETS, url, route);
     }
 
     // Static Assets returns the full MP4 even on the small range probe that Safari sends.
